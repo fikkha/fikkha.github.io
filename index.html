@@ -154,6 +154,10 @@ html[lang=en] .top p.slog{white-space:nowrap;max-width:100%;overflow:hidden}
 .gate .glinks{display:flex;justify-content:center;gap:16px;margin-top:12px;flex-wrap:wrap}.gate .glinks button{color:#fff;opacity:.8;font-size:13px;text-decoration:underline;text-underline-offset:3px}
 .gate .err.okm{color:#9BE7B5}.gate .go:disabled{opacity:.7}
 .gate h1{margin-top:10px}
+
+/* iOS home-screen: no white strip under splash/gate */
+html:has(body>.splash:not(.out)),html:has(body>.splash:not(.out)) body,html:has(body>.gate:not(.out)),html:has(body>.gate:not(.out)) body{background:#070F26}
+.splash,.gate{bottom:auto;height:100lvh;min-height:calc(100% + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>

@@ -128,6 +128,32 @@ svg{display:block}
 .splash>.mark,.top>.mark{transform:translateX(-.38em)}
 
 html[lang=en] .top p.slog{white-space:nowrap;max-width:100%;overflow:hidden}
+
+/* بوابة الدخول */
+.gate{position:fixed;inset:0;z-index:45;background:radial-gradient(circle at 50% 30%,#1D3170,#0E1B3D 62%,#070F26);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(14px + env(safe-area-inset-top)) 22px calc(14px + env(safe-area-inset-bottom));overflow-y:auto}
+.gate .lng{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;height:30px;font-size:12.5px;padding:0 12px}
+.gate .gsym{width:62px;height:62px;margin-bottom:12px}.gate .gsym svg{width:100%;height:100%;overflow:visible}
+.gate .gsym path{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.gate .gsym .fr{stroke:#fff}.gate .gsym .gd{stroke:var(--gold)}
+.gate>.mark{font-size:clamp(30px,9vw,40px);transform:translateX(-.38em)}
+.gate h1{font-size:16px;font-weight:600;margin:14px 0 2px;color:var(--gold)}
+.gate .sub{font-size:13px;opacity:.75;margin:0 0 14px;text-align:center}
+.gate form{width:100%;max-width:340px;display:flex;flex-direction:column;gap:9px}
+.gate label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;opacity:.92}
+.gate .in{position:relative}
+.gate input{width:100%;height:46px;border-radius:13px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font:16px/1 "Readex Pro",sans-serif;padding:0 14px;outline:none;direction:ltr;text-align:left}
+.gate input:focus{border-color:var(--gold);background:rgba(255,255,255,.12)}
+.gate .eye{position:absolute;top:0;bottom:0;right:6px;width:38px;display:flex;align-items:center;justify-content:center;opacity:.7}.gate .eye svg{width:20px;height:20px}
+.gate .in input[type=password],.gate .in input.pw{padding-right:44px}
+.gate .err{color:#FF9C9C;font-size:13px;margin:2px 0 0;text-align:center;min-height:0}
+.gate .go{height:48px;border-radius:14px;background:var(--gold);color:#0E1B3D;font-weight:700;font-size:16px;margin-top:4px}
+.gate .go:active{transform:scale(.985)}
+.gate .note{font-size:11.5px;opacity:.55;margin-top:14px;text-align:center}
+.gate.out{opacity:0;pointer-events:none;transition:opacity .35s}
+.gate.shake form{animation:shk .35s}@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.gate .dots{display:flex;gap:6px;margin-top:14px}.gate .dots i{width:22px;height:4px;border-radius:2px;background:rgba(255,255,255,.2)}.gate .dots i.on{background:var(--gold)}.gate .dots i.ok{background:rgba(245,184,0,.5)}
+.gate .glinks{display:flex;justify-content:center;gap:16px;margin-top:12px;flex-wrap:wrap}.gate .glinks button{color:#fff;opacity:.8;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.gate .err.okm{color:#9BE7B5}.gate .go:disabled{opacity:.7}
+.gate h1{margin-top:10px}
 </style>
 </head>
 <body>
@@ -149,15 +175,15 @@ const APPS=[
  {k:'dawakhana',url:'https://muraffat-kw.github.io/dawakhana/',c:'#0B6E4F',c2:'light-dark(#0B6E4F,#5EE0A8)',lat:1,ar:['DAWAKHANA','صحة','صندوق دواء العائلة: الأدوية، الجرعات، والصلاحيات'],en:['DAWAKHANA','Health','The family medicine box: medicines, doses and expiry']},
  {k:'bilai',url:'https://muraffat-kw.github.io/BILAI/',c:'#0A1A4F',c2:'light-dark(#0E8F6A,#5CF2C0)',lat:1,ar:['BILAI','مالية','مديرك المالي الشخصي الذكي: ميزانيتك، أهدافك، وقرارات صرفك'],en:['BILAI','Finance','Your smart personal finance manager: budget, goals and spending decisions']},
 ];
-const T={ar:{dir:'rtl',tag:'نحلّك ونفكّك من أي مشكلة تواجهك على طريقتنا رقميًا',tag1:'شركة كويتية رقمية',about:'عن فكّها',lang:'English',aboutT:'«فكّها» يعني أي مشكلة أو عقدة، نقدر نفكّها. شركة كويتية تملك وتبني تطبيقات وألعاب مستقلة تحل مشاكل يومية، وكل منتج له اسمه وشعاره وألوانه.',owner:'الفكرة والتطوير',ownerV:'عبدالرحمن الفهد',apps:'المنتجات',appsV:'6',trial:'كل المنتجات نسخ تجريبية',ok:'تمام',rights:'جميع الحقوق محفوظة'},
- en:{dir:'ltr',tag:'We untangle any problem you face — our way, digitally',tag1:'A Kuwaiti digital company',about:'About',lang:'العربية',aboutT:'“Fikkha” means: any problem or knot, we can untangle it. FIKKHA owns and builds independent apps and games that solve everyday problems; each product keeps its own name, logo and colours.',owner:'Idea & development',ownerV:'Abdulrahman Al-Fahad',apps:'Products',appsV:'6',trial:'All products are trial versions',ok:'OK',rights:'All rights reserved'}};
+const T={ar:{dir:'rtl',tag:'نحلّك ونفكّك من أي مشكلة تواجهك على طريقتنا رقميًا',tag1:'شركة كويتية رقمية',about:'عن فكّها',lang:'English',aboutT:'«فكّها» يعني أي مشكلة أو عقدة، نقدر نفكّها. شركة كويتية تملك وتبني تطبيقات وألعاب مستقلة تحل مشاكل يومية، وكل منتج له اسمه وشعاره وألوانه.',owner:'الفكرة والتطوير',ownerV:'عبدالرحمن الفهد',apps:'المنتجات',appsV:'6',trial:'كل المنتجات نسخ تجريبية',ok:'تمام',rights:'جميع الحقوق محفوظة',gT:'الدخول لموقع الشركة',gS:'هذا الموقع خاص بفريق فكّها',gC:'رمز دخول الشركة',gCgo:'متابعة',gCbad:'رمز الشركة غير صحيح',gT2:'تسجيل الدخول',gS2:'سجّل دخولك بحسابك الشخصي',gT3:'إنشاء حساب جديد',gE:'البريد الإلكتروني',gP:'كلمة المرور',gGo:'دخول',gUp:'إنشاء الحساب',gToUp:'إنشاء حساب جديد',gToIn:'عندي حساب، تسجيل الدخول',gForgot:'نسيت كلمة المرور',gBad:'البريد أو كلمة المرور غير صحيحة',gExists:'هذا البريد مسجّل مسبقًا، سجّل دخولك',gShort:'كلمة المرور ٦ أحرف على الأقل',gNet:'تعذّر الاتصال، تأكد من الإنترنت',gSent:'أرسلنا رابط استعادة كلمة المرور إلى بريدك',gMail:'أدخل بريدًا إلكترونيًا صحيحًا',gOut:'خروج',gStep:'الخطوة',gNote:'© FIKKHA — جميع الحقوق محفوظة'},
+ en:{dir:'ltr',tag:'We untangle any problem you face — our way, digitally',tag1:'A Kuwaiti digital company',about:'About',lang:'العربية',aboutT:'“Fikkha” means: any problem or knot, we can untangle it. FIKKHA owns and builds independent apps and games that solve everyday problems; each product keeps its own name, logo and colours.',owner:'Idea & development',ownerV:'Abdulrahman Al-Fahad',apps:'Products',appsV:'6',trial:'All products are trial versions',ok:'OK',rights:'All rights reserved',gT:'Company access',gS:'This site is private to the FIKKHA team',gC:'Company access code',gCgo:'Continue',gCbad:'Wrong company code',gT2:'Sign in',gS2:'Sign in with your personal account',gT3:'Create account',gE:'Email',gP:'Password',gGo:'Sign in',gUp:'Create account',gToUp:'Create a new account',gToIn:'I have an account — sign in',gForgot:'Forgot password',gBad:'Wrong email or password',gExists:'This email is already registered — sign in',gShort:'Password must be at least 6 characters',gNet:'Connection failed — check your internet',gSent:'We emailed you a password reset link',gMail:'Enter a valid email',gOut:'Sign out',gStep:'Step',gNote:'© FIKKHA — All rights reserved'}};
 let lang='ar';try{lang=localStorage.getItem('fikkha_lang')||'ar'}catch(e){}
 const t=k=>T[lang][k];
 function home(){document.documentElement.lang=lang;document.documentElement.dir=t('dir');
  return `<div class="wrap">
  <header class="top"><button class="pill lng" data-a="lang">${t('lang')}</button>${MARK}<p class="slog">${t('tag')}</p></header>
  ${APPS.map(a=>{const L=a[lang];return `<a class="app" href="${a.url}" style="--c:${a.c};--c2:${a.c2}"><img src="${ICON[a.k]}" alt=""><span class="tx"><b><span class="${a.lat===1||(a.lat==='en'&&lang==='en')?'lat':''}">${L[0]}</span><em>${L[1]}</em></b><small>${L[2]}</small></span><span class="go">${ARW}</span></a>`}).join('')}
- <div class="foot"><span>© ${new Date().getFullYear()} FIKKHA</span>·<button data-a="about">${t('about')}</button></div>
+ <div class="foot"><span>© ${new Date().getFullYear()} FIKKHA</span>${(()=>{try{const a=JSON.parse(localStorage.getItem('fikkha_account')||'null');return a?`·<span dir="ltr">${a.email.replace(/[<>&"]/g,'')}</span>`:''}catch(e){return ''}})()}·<button data-a="about">${t('about')}</button>·<button data-a="out">${t('gOut')}</button></div>
  </div>`}
 function about(){return `<div class="bg" data-a="close"><div class="sh"><div class="grab"></div><span class="logo inkl" style="font-size:30px;color:var(--ink)">${SYM}${MARK.replace('class="mark"','class="mark" style="color:var(--ink)"')}</span><p>${t('aboutT')}</p><div class="kv"><span>${t('owner')}</span><b>${t('ownerV')}</b></div><div class="kv"><span>${t('apps')}</span><b>${t('appsV')}</b></div><div class="kv"><span>${t('trial')}</span><b>✓</b></div><button class="ok" data-a="closeBtn">${t('ok')}</button></div></div>`}
 const root=document.getElementById('root'),modal=document.getElementById('modal');
@@ -169,8 +195,39 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  else if(a==='closeBtn'||(a==='close'&&e.target===b))modal.innerHTML='';
  else if(a==='skip')end()});
 const sp=document.createElement('div');sp.className='splash';sp.dataset.a='skip';sp.innerHTML=`<span class="bigsym">${SYM}</span>${MARK}<span class="en1">A Kuwaiti Digital Company</span><span class="site">WWW.FIKKHA.COM</span>`;document.body.appendChild(sp);
+const PH='d5061d85cd08b58eecf3de8bd86c418da288c1850c4805e5bea959541df04407',OK='fikkha_ok',AC='fikkha_account',FBK='AIzaSyD483W5dceCTHwALO5wkLlWe_lEDcZjH-M';
+const EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const sha=async v=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('fikkha|'+v));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}};
+const codeOk=()=>ls(OK)===PH,acct=()=>{try{return JSON.parse(ls(AC)||'null')}catch(e){return null}};
+let gate=null,gStep='code',gEmail='';
+const esc=v=>String(v||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pwBox=(id,ac)=>`<span class="in"><input id="${id}" class="pw" type="password" autocomplete="${ac}" placeholder="••••••"><button type="button" class="eye" data-g="eye" data-for="${id}">${EYE}</button></span>`;
+function gateHTML(err,ok){document.documentElement.lang=lang;document.documentElement.dir=t('dir');
+ const n=gStep==='code'?1:2,head=`<button class="pill lng" data-g="lang">${t('lang')}</button><span class="gsym">${SYM}</span>${MARK}<div class="dots"><i class="${n===1?'on':'ok'}"></i><i class="${n===2?'on':''}"></i></div>`;
+ let body;
+ if(gStep==='code')body=`<h1>${t('gT')}</h1><p class="sub">${t('gS')}</p><form id="gf" data-k="code" novalidate autocomplete="off"><label>${t('gC')}${pwBox('gc','off')}</label><p class="err">${err||''}</p><button class="go" type="submit">${t('gCgo')}</button></form>`;
+ else{const up=gStep==='up';body=`<h1>${up?t('gT3'):t('gT2')}</h1><p class="sub">${t('gS2')}</p><form id="gf" data-k="${up?'up':'in'}" novalidate autocomplete="on"><label>${t('gE')}<span class="in"><input id="ge" type="email" inputmode="email" autocomplete="username" placeholder="name@email.com" value="${esc(gEmail)}"></span></label><label>${t('gP')}${pwBox('gp',up?'new-password':'current-password')}</label><p class="err${ok?' okm':''}">${err||''}</p><button class="go" type="submit">${up?t('gUp'):t('gGo')}</button></form><div class="glinks">${up?`<button data-g="in">${t('gToIn')}</button>`:`<button data-g="up">${t('gToUp')}</button><button data-g="reset">${t('gForgot')}</button>`}</div>`}
+ return head+body+`<p class="note">${t('gNote')}</p>`}
+function showGate(err,ok){root.innerHTML='';modal.innerHTML='';if(!gate){gate=document.createElement('div');gate.className='gate';document.body.appendChild(gate)}gate.innerHTML=gateHTML(err,ok)}
+const bad=m=>{showGate(m);gate.classList.remove('shake');void gate.offsetWidth;gate.classList.add('shake')};
+function enter(){render();if(!gate)return;gate.classList.add('out');const g=gate;gate=null;setTimeout(()=>g.remove(),380)}
+async function idt(ep,body){let r,j;try{r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:'+ep+'?key='+FBK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});j=await r.json()}catch(e){throw new Error(t('gNet'))}
+ if(!r.ok){const c=(j.error&&j.error.message)||'';throw new Error(/EMAIL_EXISTS/.test(c)?t('gExists'):/WEAK_PASSWORD/.test(c)?t('gShort'):/INVALID|NOT_FOUND|PASSWORD/.test(c)?t('gBad'):t('gNet'))}return j}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-g]');if(!b||!gate)return;e.preventDefault();const g=b.dataset.g;const ge=document.getElementById('ge');if(ge)gEmail=ge.value.trim();
+ if(g==='lang'){lang=lang==='ar'?'en':'ar';ls('fikkha_lang',lang);showGate()}
+ else if(g==='eye'){const i=document.getElementById(b.dataset.for);i.type=i.type==='password'?'text':'password'}
+ else if(g==='up'||g==='in'){gStep=g;showGate()}
+ else if(g==='reset'){if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(gEmail))return bad(t('gMail'));try{await idt('sendOobCode',{requestType:'PASSWORD_RESET',email:gEmail});showGate(t('gSent'),1)}catch(x){bad(x.message)}}});
+document.addEventListener('submit',async e=>{const f=e.target;if(!f||f.id!=='gf')return;e.preventDefault();const k=f.dataset.k;
+ if(k==='code'){if(await sha(document.getElementById('gc').value.trim())!==PH)return bad(t('gCbad'));ls(OK,PH);if(acct())return enter();gStep='in';showGate();return}
+ const em=document.getElementById('ge').value.trim(),pw=document.getElementById('gp').value;gEmail=em;
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return bad(t('gMail'));if(pw.length<6)return bad(k==='up'?t('gShort'):t('gBad'));
+ const btn=f.querySelector('.go');btn.disabled=true;btn.textContent='…';
+ try{const j=await idt(k==='up'?'signUp':'signInWithPassword',{email:em,password:pw,returnSecureToken:true});ls(AC,JSON.stringify({email:j.email||em,uid:j.localId,at:Date.now()}));enter()}catch(x){bad(x.message)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a="out"]');if(!b)return;e.stopPropagation();ls(AC,null);gStep=codeOk()?'in':'code';showGate()},true);
 let done=false;function end(){if(done)return;done=true;sp.classList.add('out');setTimeout(()=>sp.remove(),400)}
-render();setTimeout(end,3000);
+if(codeOk()&&acct())render();else{gStep=codeOk()?'in':'code';showGate()}setTimeout(end,3000);
 }
 </script>
 </body>

@@ -211,7 +211,7 @@ html:has(body>.splash:not(.out)),html:has(body>.splash:not(.out)) body,html:has(
 #introv.out{opacity:0;pointer-events:none}
 #introv video{width:100%;height:100%;object-fit:contain;background:#000}
 #introv button{position:absolute;top:calc(14px + env(safe-area-inset-top));height:42px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:700 15px 'Readex Pro',system-ui,sans-serif;display:flex;align-items:center;gap:6px;cursor:pointer}
-#introv .skip{right:14px}#introv .snd{left:14px}
+#introv .skip{right:14px}#introv .snd{left:14px;width:42px;padding:0;justify-content:center;font-size:19px}
 .top .gear{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;z-index:3}
 .top .gear svg{width:21px;height:21px}
 .sets h3{margin:0 0 6px;font-size:20px;color:var(--ink)}.sets .sl{margin:12px 2px 6px!important;font-size:14px;font-weight:600;color:var(--muted)}
@@ -396,10 +396,10 @@ if(codeOk()&&acct())render();else{gStep=codeOk()?'in':'code';showGate()}setTimeo
 <script>
 (()=>{const ar=(localStorage.getItem('fikkha_lang')||'en')==='ar';
  const d=document.createElement('div');d.id='introv';
- d.innerHTML=`<video playsinline autoplay preload="auto" src="intro.mp4"></video><button class="skip" type="button">${ar?'تخطّي ⏭':'Skip ⏭'}</button><button class="snd" type="button" hidden>${ar?'🔊 شغّل الصوت':'🔊 Sound on'}</button>`;
+ d.innerHTML=`<video playsinline webkit-playsinline autoplay muted preload="auto" src="intro.mp4"></video><button class="skip" type="button">${ar?'تخطّي':'Skip'}</button><button class="snd" type="button" hidden>🔊</button>`;
  document.body.appendChild(d);const v=d.querySelector('video'),snd=d.querySelector('.snd');
  const done=()=>{if(d.classList.contains('out'))return;d.classList.add('out');try{v.pause()}catch(e){}setTimeout(()=>d.remove(),450)};
- v.muted=false;const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;snd.hidden=false;v.play().catch(()=>{})});
+ v.muted=true;snd.hidden=false;const go=()=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})};go();v.addEventListener('loadeddata',go);d.addEventListener('click',e=>{if(e.target===d||e.target===v)go()});
  snd.onclick=e=>{e.stopPropagation();v.muted=false;v.play().catch(()=>{});snd.hidden=true};
  d.querySelector('.skip').onclick=e=>{e.stopPropagation();done()};
  v.addEventListener('ended',done);v.addEventListener('error',done);

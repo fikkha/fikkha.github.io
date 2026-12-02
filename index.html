@@ -207,6 +207,25 @@ html:has(body>.splash:not(.out)),html:has(body>.splash:not(.out)) body,html:has(
 .qrs .qbox{width:min(64vw,250px);margin:0 auto;background:#fff;border-radius:18px;padding:8px;box-shadow:0 6px 22px rgba(0,0,0,.18)}.qrs .qbox svg{display:block;width:100%;height:auto}
 .qrs p{margin:10px 0 2px!important;font-size:14px}.qrs .qurl{font-size:13px;color:var(--muted);margin-bottom:12px}
 .qrs .qbtn{display:flex;gap:8px}.qrs .qbtn button{flex:1;height:48px;border-radius:14px;font-weight:700;font-size:15px;background:var(--line);color:var(--ink)}.qrs .qbtn .ok{margin:0!important;height:48px!important;background:var(--navy);color:#fff}
+#introv{position:fixed;inset:0;z-index:100;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .4s}
+#introv.out{opacity:0;pointer-events:none}
+#introv video{width:100%;height:100%;object-fit:contain;background:#000}
+#introv button{position:absolute;top:calc(14px + env(safe-area-inset-top));height:42px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:700 15px 'Readex Pro',system-ui,sans-serif;display:flex;align-items:center;gap:6px;cursor:pointer}
+#introv .skip{right:14px}#introv .snd{left:14px}
+.top .gear{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;z-index:3}
+.top .gear svg{width:21px;height:21px}
+.sets h3{margin:0 0 6px;font-size:20px;color:var(--ink)}.sets .sl{margin:12px 2px 6px!important;font-size:14px;font-weight:600;color:var(--muted)}
+.sets .seg{display:flex;gap:6px;background:var(--line);border-radius:14px;padding:4px}.sets .seg button{flex:1;height:42px;border-radius:11px;font-weight:600;font-size:15px;color:var(--ink)}.sets .seg button.on{background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.sets .ok{margin-top:16px!important}
+.list{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:7px;overflow-y:auto}
+.list .app{flex:1 0 62px;min-height:62px;padding:6px 12px}
+.list .app img{height:min(80%,54px);width:auto}
+.list .app .tx small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;color:var(--muted)}
+@media (min-width:760px){.list{display:grid;grid-template-columns:1fr 1fr;overflow:visible;flex:none!important;align-content:start;grid-auto-rows:auto}.list .app{min-height:0;flex:none;padding:14px 16px}.list .app img{height:60px}}
+@media (min-width:1100px){.list{grid-template-columns:1fr 1fr 1fr}}
+.sets .pol{width:100%;margin-top:14px;height:50px;border-radius:14px;background:var(--line);color:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-weight:600;font-size:15px}.sets .pol b{font-size:22px;opacity:.6}
+.pols .pbody{max-height:62vh;overflow-y:auto;padding:0 2px}.pols h4{margin:12px 0 4px;font-size:15.5px;color:var(--ink)}.pols p{margin:0 0 4px!important;font-size:14px;line-height:1.75!important}.pols .upd{font-size:12.5px;opacity:.8;margin-top:10px!important}
+.pols .row2{display:flex;gap:8px;margin-top:12px}.pols .row2 button{flex:1;height:50px;border-radius:15px;font-weight:600}.pols .row2 .back{background:var(--line);color:var(--ink)}.pols .row2 .ok{margin:0!important}
 </style>
 </head>
 <body>
@@ -235,12 +254,14 @@ const APPS=[
 ];
 const T={ar:{dir:'rtl',tag:'أي مشكلة أو عقدة <b class="gk">نفكّها</b> على طريقتنا رقميًا',tag1:'شركة كويتية رقمية',about:'عن فكّها',lang:'English',aboutT:'«فكّها» يعني أي مشكلة أو عقدة، نقدر نفكّها. شركة كويتية تملك وتبني تطبيقات وألعاب مستقلة تحل مشاكل يومية، وكل منتج له اسمه وشعاره وألوانه.',owner:'الفكرة والتطوير',ownerV:'عبدالرحمن الفهد',apps:'المنتجات',appsV:'11',trial:'كل المنتجات نسخ تجريبية',ok:'تمام',rights:'جميع الحقوق محفوظة',gT:'الدخول لموقع الشركة',gS:'هذا الموقع خاص بفريق فكّها',gC:'رمز دخول الشركة',gCgo:'متابعة',gCbad:'رمز الشركة غير صحيح',gT2:'تسجيل الدخول',gS2:'سجّل دخولك بحسابك الشخصي',gT3:'إنشاء حساب جديد',gE:'البريد الإلكتروني',gP:'كلمة المرور',gGo:'دخول',gUp:'إنشاء الحساب',gToUp:'إنشاء حساب جديد',gToIn:'عندي حساب، تسجيل الدخول',gForgot:'نسيت كلمة المرور',gBad:'البريد أو كلمة المرور غير صحيحة',gExists:'هذا البريد مسجّل مسبقًا، سجّل دخولك',gShort:'كلمة المرور ٦ أحرف على الأقل',gNet:'تعذّر الاتصال، تأكد من الإنترنت',gSent:'أرسلنا رابط استعادة كلمة المرور إلى بريدك',gMail:'أدخل بريدًا إلكترونيًا صحيحًا',gOut:'خروج',gStep:'الخطوة',gHelp:'للتواصل:',gNote:'© FIKKHA — جميع الحقوق محفوظة'},
  en:{dir:'ltr',tag:'Any problem or knot, we <b class="gk">untangle it</b> — our way, digitally',tag1:'A Kuwaiti digital company',about:'About',lang:'العربية',aboutT:'“Fikkha” means: any problem or knot, we can untangle it. FIKKHA owns and builds independent apps and games that solve everyday problems; each product keeps its own name, logo and colours.',owner:'Idea & development',ownerV:'Abdulrahman Al-Fahad',apps:'Products',appsV:'11',trial:'All products are trial versions',ok:'OK',rights:'All rights reserved',gT:'Company access',gS:'This site is private to the FIKKHA team',gC:'Company access code',gCgo:'Continue',gCbad:'Wrong company code',gT2:'Sign in',gS2:'Sign in with your personal account',gT3:'Create account',gE:'Email',gP:'Password',gGo:'Sign in',gUp:'Create account',gToUp:'Create a new account',gToIn:'I have an account — sign in',gForgot:'Forgot password',gBad:'Wrong email or password',gExists:'This email is already registered — sign in',gShort:'Password must be at least 6 characters',gNet:'Connection failed — check your internet',gSent:'We emailed you a password reset link',gMail:'Enter a valid email',gOut:'Sign out',gStep:'Step',gHelp:'Contact:',gNote:'© FIKKHA — All rights reserved'}};
-let lang='ar';try{lang=localStorage.getItem('fikkha_lang')||'ar'}catch(e){}
+let lang='en';try{lang=localStorage.getItem('fikkha_lang')||'en'}catch(e){}
+let layout='grid',theme='dark';try{layout=localStorage.getItem('fikkha_layout')||'grid';theme=localStorage.getItem('fikkha_theme')||'dark'}catch(e){}
+const applyTheme=()=>{if(theme==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',theme)};applyTheme();
 const t=k=>T[lang][k];
 function home(){document.documentElement.lang=lang;document.documentElement.dir=t('dir');
  return `<div class="wrap">
- <header class="top"><button class="pill lng" data-a="lang">${t('lang')}</button>${MARK}<p class="slog">${t('tag')}</p></header>
- <div class="grid">${APPS.map(a=>{const L=a[lang];return `<a class="app" data-k="${a.k}" href="${a.url}" style="--c:${a.c};--c2:${a.c2}"><img src="${ICON[a.k]}" alt=""><span class="tx"><b><span class="${a.lat===1||(a.lat==='en'&&lang==='en')?'lat':''}">${L[0]}</span><em>${L[1]}</em></b><small>${L[2]}</small></span><span class="go">${ARW}</span></a>`}).join('')}</div>
+ <header class="top"><button class="gear" data-a="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>${MARK}<p class="slog">${t('tag')}</p></header>
+ <div class="${layout==='list'?'list':'grid'}">${APPS.map(a=>{const L=a[lang];return `<a class="app" data-k="${a.k}" href="${a.url}" style="--c:${a.c};--c2:${a.c2}"><img src="${ICON[a.k]}" alt=""><span class="tx"><b><span class="${a.lat===1||(a.lat==='en'&&lang==='en')?'lat':''}">${L[0]}</span><em>${L[1]}</em></b><small>${L[2]}</small></span><span class="go">${ARW}</span></a>`}).join('')}</div>
  <div class="foot"><span>© ${new Date().getFullYear()} FIKKHA</span>${(()=>{try{const a=JSON.parse(localStorage.getItem('fikkha_account')||'null');return a?`·<span dir="ltr">${a.email.replace(/[<>&"]/g,'')}</span>`:''}catch(e){return ''}})()}·<button data-a="about">${t('about')}</button>·<button data-a="out">${t('gOut')}</button></div>
  </div>`}
 /* ===== QR (byte mode, ECC M, v1–10) — مولّد داخلي بدون إنترنت ===== */
@@ -291,6 +312,27 @@ return {make,svg}})();
 
 function qrSheet(k){const a=APPS.find(x=>x.k===k);if(!a)return '';const L=a[lang];let q='';try{q=QR.svg(a.url)}catch(e){q=''}
  return `<div class="bg" data-a="close"><div class="sh qrs"><div class="grab"></div><div class="qh"><img src="${ICON[a.k]}" alt=""><b class="${a.lat===1||(a.lat==='en'&&lang==='en')?'lat':''}">${L[0]}</b></div><div class="qbox">${q}</div><p>${lang==='ar'?'امسح الكود بكاميرا الجوال عشان يفتح التطبيق':'Scan with a phone camera to open the app'}</p><div class="qurl" dir="ltr">${a.url.replace(/^https?:\/\//,'').replace(/\/$/,'')}</div><div class="qbtn"><button data-a="qcopy" data-u="${a.url}">${lang==='ar'?'انسخ الرابط':'Copy link'}</button><button class="ok" data-a="closeBtn">${t('ok')}</button></div></div></div>`}
+function settingsSheet(){const A=lang==='ar';const seg=(k,opts,cur)=>`<div class="seg">${opts.map(([v,l])=>`<button class="${cur===v?'on':''}" data-a="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
+ return `<div class="bg" data-a="close"><div class="sh sets"><div class="grab"></div><h3>${A?'الإعدادات':'Settings'}</h3>
+ <p class="sl">${A?'اللغة':'Language'}</p>${seg('setLang',[['en','English'],['ar','العربية']],lang)}
+ <p class="sl">${A?'الوضع':'Appearance'}</p>${seg('setTheme',[['auto',A?'تلقائي':'Auto'],['light',A?'صباحي':'Light'],['dark',A?'مسائي':'Dark']],theme)}
+ <p class="sl">${A?'شكل التطبيقات':'Apps view'}</p>${seg('setLayout',[['grid',A?'أيقونات':'Icons'],['list',A?'قائمة بالطول':'List']],layout)}
+<button class="pol" data-a="policies"><span>📜 ${A?'الحقوق والسياسات':'Rights & policies'}</span><b>›</b></button>
+ <button class="ok" data-a="closeBtn">${t('ok')}</button></div></div>`}
+function policiesSheet(){const A=lang==='ar';const S=(h,p)=>`<h4>${h}</h4><p>${p}</p>`;
+ return `<div class="bg" data-a="close"><div class="sh sets pols"><div class="grab"></div><h3>${A?'الحقوق والسياسات':'Rights & policies'}</h3><div class="pbody">
+ ${A?S('حقوق الملكية','© 2026 FIKKHA «فكّها». جميع الحقوق محفوظة. الفكرة والتطوير: عبدالرحمن الفهد. أسماء التطبيقات وشعاراتها وتصاميمها ومحتواها ملك لفكّها، ولا يجوز نسخها أو استخدامها بدون إذن مكتوب.')
+  +S('الخصوصية','نحترم خصوصيتك. أغلب بياناتك (مهامك، ملاحظاتك، إعداداتك) تنحفظ على جهازك فقط. نستخدم بريدك الإلكتروني لتسجيل الدخول فقط، ولا نبيع بياناتك ولا نشاركها مع أي طرف للإعلانات. الخدمات اللي تستخدم الذكاء الاصطناعي ترسل النص المطلوب فقط لمعالجته. تقدر تحذف بياناتك من إعدادات كل تطبيق.')
+  +S('شروط الاستخدام','كل تطبيقات فكّها نسخ تجريبية تُقدَّم «كما هي» وقد تتغير أو تتوقف. استخدامك لها يعني موافقتك على هذه الشروط. لا تستخدمها في أي شي مخالف للقانون.')
+  +S('تنبيه مهم','المحتوى في التطبيقات الصحية والطبية والمالية (مثل DENTSCRIBE وPDDAH وDAWAKHANA وBILAI) للمساعدة والتنظيم فقط، ولا يغني عن رأي الطبيب أو الصيدلي أو المختص. القرار النهائي دايمًا لك أو للمختص.')
+  +S('تواصل معنا','support@fikkha.com')
+ :S('Copyright','© 2026 FIKKHA. All rights reserved. Idea & development: Abdulrahman Al-Fahad. App names, logos, designs and content belong to FIKKHA and may not be copied or used without written permission.')
+  +S('Privacy','We respect your privacy. Most of your data (tasks, notes, settings) is stored on your device only. Your email is used only to sign in; we never sell your data or share it with anyone for advertising. AI features send only the text needed to process your request. You can delete your data from each app\'s settings.')
+  +S('Terms of use','All FIKKHA apps are trial versions provided “as is” and may change or stop. By using them you agree to these terms. Do not use them for anything unlawful.')
+  +S('Important notice','Content in our health, medical and finance apps (such as DENTSCRIBE, PDDAH, DAWAKHANA and BILAI) is for assistance and organisation only and does not replace a doctor, pharmacist or professional. The final decision is always yours or your professional\'s.')
+  +S('Contact us','support@fikkha.com')}
+ <p class="upd">${A?'آخر تحديث: ديسمبر 2026':'Last updated: December 2026'}</p></div>
+ <div class="row2"><button class="back" data-a="settings">${A?'رجوع':'Back'}</button><button class="ok" data-a="closeBtn">${t('ok')}</button></div></div></div>`}
 function about(){return `<div class="bg" data-a="close"><div class="sh"><div class="grab"></div><span class="logo inkl" style="font-size:30px;color:var(--ink)">${SYM}${MARK.replace('class="mark"','class="mark" style="color:var(--ink)"')}</span><p>${t('aboutT')}</p><div class="kv"><span>${t('owner')}</span><b>${t('ownerV')}</b></div><div class="kv"><span>${t('apps')}</span><b>${t('appsV')}</b></div><div class="kv"><span>${t('trial')}</span><b>✓</b></div><button class="ok" data-a="closeBtn">${t('ok')}</button></div></div>`}
 const root=document.getElementById('root'),modal=document.getElementById('modal');
 const fit=()=>{const p=document.querySelector('.top p.slog');if(!p||lang!=='en')return;let f=13;p.style.fontSize=f+'px';while(p.scrollWidth>p.clientWidth+1&&f>9){f-=.5;p.style.fontSize=f+'px'}};
@@ -299,6 +341,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  if(a==='lang'){lang=lang==='ar'?'en':'ar';try{localStorage.setItem('fikkha_lang',lang)}catch(x){}render()}
  else if(a==='about')modal.innerHTML=about();
  else if(a==='closeBtn'||(a==='close'&&e.target===b))modal.innerHTML='';
+ else if(a==='settings')modal.innerHTML=settingsSheet();
+ else if(a==='policies')modal.innerHTML=policiesSheet();
+ else if(a==='setLang'){lang=b.dataset.v;try{localStorage.setItem('fikkha_lang',lang)}catch(x){}render();modal.innerHTML=settingsSheet()}
+ else if(a==='setTheme'){theme=b.dataset.v;try{localStorage.setItem('fikkha_theme',theme)}catch(x){}applyTheme();modal.innerHTML=settingsSheet()}
+ else if(a==='setLayout'){layout=b.dataset.v;try{localStorage.setItem('fikkha_layout',layout)}catch(x){}render();modal.innerHTML=settingsSheet()}
  else if(a==='qcopy'){const u=b.dataset.u;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{b.textContent=lang==='ar'?'انتسخ ✓':'Copied ✓'}).catch(()=>{b.textContent=u})}
  else if(a==='skip')end()});
 // ضغطة مطوّلة (أو كليك يمين) على أي تطبيق = QR
@@ -345,6 +392,19 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a="out"]')
 let done=false;function end(){if(done)return;done=true;sp.classList.add('out');setTimeout(()=>sp.remove(),400)}
 if(codeOk()&&acct())render();else{gStep=codeOk()?'in':'code';showGate()}setTimeout(end,3000);
 }
+</script>
+<script>
+(()=>{const ar=(localStorage.getItem('fikkha_lang')||'en')==='ar';
+ const d=document.createElement('div');d.id='introv';
+ d.innerHTML=`<video playsinline autoplay preload="auto" src="intro.mp4"></video><button class="skip" type="button">${ar?'تخطّي ⏭':'Skip ⏭'}</button><button class="snd" type="button" hidden>${ar?'🔊 شغّل الصوت':'🔊 Sound on'}</button>`;
+ document.body.appendChild(d);const v=d.querySelector('video'),snd=d.querySelector('.snd');
+ const done=()=>{if(d.classList.contains('out'))return;d.classList.add('out');try{v.pause()}catch(e){}setTimeout(()=>d.remove(),450)};
+ v.muted=false;const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;snd.hidden=false;v.play().catch(()=>{})});
+ snd.onclick=e=>{e.stopPropagation();v.muted=false;v.play().catch(()=>{});snd.hidden=true};
+ d.querySelector('.skip').onclick=e=>{e.stopPropagation();done()};
+ v.addEventListener('ended',done);v.addEventListener('error',done);
+ setTimeout(()=>{if(v.readyState<2)done()},8000);
+})();
 </script>
 </body>
 </html>

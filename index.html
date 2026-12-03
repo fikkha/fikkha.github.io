@@ -232,6 +232,27 @@ html:has(body>.splash:not(.out)),html:has(body>.splash:not(.out)) body,html:has(
 .sets .pol{width:100%;margin-top:14px;height:50px;border-radius:14px;background:var(--line);color:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-weight:600;font-size:15px}.sets .pol b{font-size:22px;opacity:.6}
 .pols .pbody{max-height:62vh;overflow-y:auto;padding:0 2px}.pols h4{margin:12px 0 4px;font-size:15.5px;color:var(--ink)}.pols p{margin:0 0 4px!important;font-size:14px;line-height:1.75!important}.pols .upd{font-size:12.5px;opacity:.8;margin-top:10px!important}
 .pols .row2{display:flex;gap:8px;margin-top:12px}.pols .row2 button{flex:1;height:50px;border-radius:15px;font-weight:600}.pols .row2 .back{background:var(--line);color:var(--ink)}.pols .row2 .ok{margin:0!important}
+/* ===== بحث الموقع ===== */
+.top .gear.srch{right:auto;left:10px}
+.bg.sbg{align-items:flex-start;padding-top:calc(10px + env(safe-area-inset-top))}
+.sh.srs{border-radius:20px;margin:0 10px;padding:10px 12px 12px;max-height:calc(100dvh - 30px - env(safe-area-inset-top));display:flex;flex-direction:column;animation:fd .18s}
+.srs .sbar{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 6px 0 12px;height:46px}
+[dir=ltr] .srs .sbar{padding:0 12px 0 6px}
+.srs .sbar>svg{width:18px;height:18px;flex:none;color:var(--muted)}
+.srs input{flex:1;height:44px;border:0;outline:0;background:none;color:var(--ink);font:16px "Readex Pro",sans-serif}
+.srs input::-webkit-search-cancel-button{display:none}
+.srs .sx{width:34px;height:34px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--muted)}
+.srs .sres{overflow-y:auto;margin-top:6px}
+.srs .sg{font-size:12px;font-weight:600;color:var(--muted);margin:8px 4px 3px}
+.srs .sr{display:flex;align-items:center;gap:10px;width:100%;padding:6px;border-radius:12px;text-align:start}
+.srs .sr:hover,.srs .sr:focus-visible{background:color-mix(in srgb,var(--line) 70%,transparent);outline:0}
+.srs .sr img,.srs .sr .si{width:36px;height:36px;border-radius:10px;flex:none}
+.srs .sr .si{display:flex;align-items:center;justify-content:center;background:var(--line);font-size:17px}
+.srs .sr .st{flex:1;line-height:1.3}.srs .sr .st b{display:block;font-size:15px;font-weight:600}
+.srs .sr .st small{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srs .sr .lat{font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:.05em;font-size:14px}
+.srs .snone{padding:14px 6px 6px;text-align:center;color:var(--muted);font-size:14px;line-height:1.7}.srs .snone b{color:var(--ink)}
+@media (min-width:760px){.bg.sbg{align-items:flex-start;padding-top:8vh}.sh.srs{max-width:640px;max-height:80vh}}
 </style>
 </head>
 <body>
@@ -267,7 +288,7 @@ const applyTheme=()=>{if(theme==='auto')document.documentElement.removeAttribute
 const t=k=>T[lang][k];
 function home(){document.documentElement.lang=lang;document.documentElement.dir=t('dir');
  return `<div class="wrap">
- <header class="top"><button class="gear" data-a="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>${MARK}<p class="slog">${t('tag')}</p></header>
+ <header class="top"><button class="gear" data-a="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="gear srch" data-a="search" aria-label="${lang==='ar'?'بحث':'Search'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>${MARK}<p class="slog">${t('tag')}</p></header>
  <div class="${layout==='list'?'list':'grid'}">${APPS.map(a=>{const L=a[lang];return `<a class="app" data-k="${a.k}" href="${a.url}" style="--c:${a.c};--c2:${a.c2}"><img src="${ICON[a.k]}" alt=""><span class="tx"><b><span class="${a.lat===1||(a.lat==='en'&&lang==='en')?'lat':''}">${L[0]}</span><em>${L[1]}</em></b><small>${L[2]}</small></span><span class="go">${ARW}</span></a>`}).join('')}</div>
  <div class="foot"><span>© ${new Date().getFullYear()} FIKKHA</span>${(()=>{try{const a=JSON.parse(localStorage.getItem('fikkha_account')||'null');return a?`<span class="em" dir="ltr">${a.email.replace(/[<>&"]/g,'')}</span>`:''}catch(e){return ''}})()}·<button data-a="about">${t('about')}</button>·<button data-a="out">${t('gOut')}</button></div>
  </div>`}
@@ -364,6 +385,51 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  document.addEventListener('click',e=>{if(fired&&e.target.closest('.app')){e.preventDefault();e.stopPropagation();fired=false}},true);
  document.addEventListener('contextmenu',e=>{const el=e.target.closest('.app');if(!el)return;e.preventDefault();clearTimeout(tm);if(!fired)show(el);fired=false});
 })();
+/* ===== بحث الموقع: يفلتر التطبيقات بالاسم والوصف والتصنيف وكلمات مساعدة ===== */
+const KW={muharib:'تذكير مهام مهمه مواعيد شغل انجاز ذكاء اصطناعي ai tasks todo reminders agent productivity',
+ bazza:'سوشيال منشور منشورات بوست انستقرام انستا تويتر تيك توك محتوى ردود تسويق social instagram posts captions content marketing',
+ fuelfit:'اكل سعرات رياضه تمرين وزن ماي ريجيم دايت جيم food calories workout gym diet weight water fitness',
+ aqnini:'لعبه العاب ربع قعده تحدي اقناع game games party friends fun',
+ palchetto:'كوره مباريات دوري نادي اندية نتائج اخبار توقعات رياضه football soccer matches league club scores',
+ routine:'جدول روتين يوم اسبوع دوام نوم تنظيم وقت schedule routine day week planner sleep time',
+ raff:'على الرف علي الرف رف 3لاراف مقاضي بيت ثلاجه منتجات سله صلاحيه تسوق مخزن home groceries fridge pantry shopping expiry products',
+ dawakhana:'دوا دواء ادويه علاج صيدليه جرعات حبوب صحه medicine meds pharmacy doses health pills',
+ pddahkoc:'اسنان طبيب اطفال مستشفى الاحمدي جرعات دليل dentist dental pediatric hospital guidelines aapd doctor',
+ bilai:'ميزانيه فلوس مصروف صرف راتب ادخار مالي budget money expenses savings salary finance',
+ esmaa:'قراءه صوت كتاب نص pdf استماع read aloud audio book text speech listen tts',
+ dentscribe:'اسنان طبيب حاله ملاحظه تسجيل صوت تقرير dentist dental notes dictation doctor case pdf report'};
+const SECS=[
+ {a:'settings',i:'⚙️',ar:['الإعدادات','اللغة، الوضع الليلي، شكل التطبيقات'],en:['Settings','Language, dark mode, apps view'],k:'اعدادات لغه انجليزي عربي وضع ليلي مسائي صباحي ثيم شكل قائمه ايقونات settings language english arabic theme dark light mode layout list icons'},
+ {a:'policies',i:'📜',ar:['الحقوق والسياسات','الخصوصية وشروط الاستخدام'],en:['Rights & policies','Privacy and terms of use'],k:'حقوق سياسات سياسه خصوصيه شروط تنبيه تواصل privacy terms policy rights copyright contact'},
+ {a:'about',i:'ℹ️',ar:['عن فكّها','الشركة والتطبيقات'],en:['About FIKKHA','The company and its apps'],k:'عن فكها الشركه شركه مالك about company fikkha owner'},
+ {a:'out',i:'🚪',ar:['تسجيل الخروج','اطلع من حسابك'],en:['Sign out','Leave your account'],k:'خروج تسجيل حساب sign out logout account'}];
+const nz=v=>String(v==null?'':v).toLowerCase().replace(/[ً-ْٰـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\s+/g,' ').trim();
+const SIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+const sScore=(q,title,rest)=>{const ws=nz(q).split(' ').filter(Boolean);if(!ws.length)return 0;const T0=nz(title),all=T0+' '+nz(rest);if(!ws.every(w=>all.includes(w)||(w.length>4&&w.startsWith('ال')&&all.includes(w.slice(2)))))return 0;const q0=ws.join(' ');if(T0.startsWith(q0))return 3;if(T0.includes(q0))return 2;const wd=' '+all+' ';return ws.every(w=>wd.includes(' '+w+' '))?1.5:1};
+function sItems(q){const A=lang==='ar',res={apps:[],secs:[]};
+ APPS.forEach((a,i)=>{const L=a[lang],O=a[A?'en':'ar'];const sc=q?sScore(q,L[0]+' '+O[0],[L[1],L[2],O[1],O[2],KW[a.k]||'',a.k].join(' ')):1;if(sc)res.apps.push({sc,i,a})});
+ SECS.forEach((s,i)=>{const L=s[lang],O=s[A?'en':'ar'];const sc=q?sScore(q,L[0]+' '+O[0],L[1]+' '+O[1]+' '+s.k):(s.a==='out'?0:1);if(sc)res.secs.push({sc,i,s})});
+ res.apps.sort((x,y)=>y.sc-x.sc||x.i-y.i);res.secs.sort((x,y)=>y.sc-x.sc||x.i-y.i);return res}
+let sAll=false;
+function sResults(q){const A=lang==='ar',r=sItems(q),out=[];
+ const lim=sAll||!q.trim()?99:8;
+ if(r.apps.length){out.push(`<p class="sg">${A?'التطبيقات':'Apps'}</p>`);r.apps.slice(0,lim).forEach(({a})=>{const L=a[lang];out.push(`<a class="sr" href="${a.url}"><img src="${ICON[a.k]}" alt=""><span class="st"><b><span class="${a.lat===1||(a.lat==='en'&&!A)?'lat':''}">${esc(L[0])}</span> · <span style="font-weight:500;font-size:13px;color:var(--muted)">${esc(L[1])}</span></b><small>${esc(L[2])}</small></span></a>`)});
+  if(r.apps.length>lim)out.push(`<button class="sr" data-a="sAll" style="justify-content:center;color:var(--muted);font-size:13.5px">${A?'عرض الكل':'Show all'} (${r.apps.length})</button>`)}
+ if(r.secs.length){out.push(`<p class="sg">${A?'الأقسام':'Sections'}</p>`);r.secs.forEach(({s})=>{const L=s[lang];out.push(`<button class="sr" data-a="sGo" data-v="${s.a}"><span class="si">${s.i}</span><span class="st"><b>${esc(L[0])}</b><small>${esc(L[1])}</small></span></button>`)})}
+ if(!out.length)return `<div class="snone">${A?`ما لقينا شي لـ «<b>${esc(q)}</b>»<br>جرّب اسم تطبيق أو كلمة مثل «فلوس» أو «دوا»`:`Nothing found for “<b>${esc(q)}</b>”<br>Try an app name or a word like “money” or “medicine”`}</div>`;
+ return out.join('')}
+function searchSheet(){const A=lang==='ar';sAll=false;
+ return `<div class="bg sbg" data-a="close"><div class="sh srs" role="dialog" aria-label="${A?'بحث':'Search'}"><div class="sbar">${SIC}<input id="sq" type="search" dir="auto" autocomplete="off" enterkeyhint="go" placeholder="${A?'دوّر في فكّها…':'Search FIKKHA…'}"><button class="sx" data-a="closeBtn" aria-label="${A?'إغلاق':'Close'}">✕</button></div><div class="sres" id="sres">${sResults('')}</div></div></div>`}
+function openSearch(){modal.innerHTML=searchSheet();const i=document.getElementById('sq');if(i)setTimeout(()=>i.focus(),30)}
+let sT=null;
+document.addEventListener('input',e=>{if(e.target.id!=='sq')return;clearTimeout(sT);sT=setTimeout(()=>{sAll=false;const r=document.getElementById('sres');if(r)r.innerHTML=sResults(e.target.value)},120)});
+document.addEventListener('keydown',e=>{const i=document.getElementById('sq');if(!i)return;
+ if(e.key==='Escape'){modal.innerHTML='';return}
+ if(e.key==='Enter'&&e.target===i){e.preventDefault();clearTimeout(sT);const r=document.getElementById('sres');r.innerHTML=sResults(i.value);const f=r.querySelector('.sr');if(f)f.click()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a==='search')openSearch();
+ else if(a==='sAll'){sAll=true;const i=document.getElementById('sq');document.getElementById('sres').innerHTML=sResults(i?i.value:'')}
+ else if(a==='sGo'){const v=b.dataset.v;modal.innerHTML='';if(v==='settings')modal.innerHTML=settingsSheet();else if(v==='policies')modal.innerHTML=policiesSheet();else if(v==='about')modal.innerHTML=about();else if(v==='out'){const o=document.createElement('button');o.dataset.a='out';o.hidden=true;document.body.appendChild(o);o.click();o.remove()}}});
 const sp=document.createElement('div');sp.className='splash';sp.dataset.a='skip';sp.innerHTML=`<span class="bigsym">${SYM}</span>${MARK}<span class="en1">A Kuwaiti Digital Company</span><span class="site">WWW.FIKKHA.COM</span>`;document.body.appendChild(sp);
 const PH='d5061d85cd08b58eecf3de8bd86c418da288c1850c4805e5bea959541df04407',OK='fikkha_ok',AC='fikkha_account',FBK='AIzaSyD483W5dceCTHwALO5wkLlWe_lEDcZjH-M';
 const EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';

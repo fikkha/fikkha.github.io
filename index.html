@@ -317,6 +317,16 @@ html,body{overscroll-behavior-y:none}
 .tsh .tlist{max-height:34vh;overflow-y:auto;margin-top:6px}
 .treq{flex:none;min-height:44px;border-radius:14px;background:var(--card);border:1px solid var(--gold);font-weight:700;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:6px}.treq svg{width:18px;height:18px}
 @media (min-width:760px){.tdhome{flex:none}.tdepts{grid-template-columns:repeat(4,1fr);grid-auto-rows:auto;flex:none}.tdept{padding:16px;gap:8px;min-height:230px}.tdept .dn{font-size:17px}.tpage{flex:none}.tbody{flex:none;overflow:visible}.tteam{grid-template-columns:repeat(auto-fit,minmax(220px,280px))}.tlist{display:grid;grid-template-columns:1fr 1fr;gap:8px}}
+
+/* الأقسام: محتوى متوسّط ومرتّب */
+.tdept{align-items:center;justify-content:center;text-align:center;gap:6px}
+.tdept .ti{width:40px;height:40px;border-radius:13px}.tdept .ti svg{width:22px;height:22px}
+.tdept .dn{font-size:15.5px;margin-bottom:2px}
+.tdept .pp{align-items:center;margin-top:0;width:100%;padding-top:6px;border-top:1px solid color-mix(in srgb,var(--c) 22%,transparent)}
+.tdept .pp .rl{-webkit-line-clamp:2}
+.tdept .cnt{margin-top:2px;justify-content:center}
+.tp{align-items:center;text-align:center}
+.thead{justify-content:center;position:relative}.thead .tbk{position:absolute;inset-inline-start:0;top:2px}
 </style>
 </head>
 <body>
@@ -453,10 +463,10 @@ const DEPTS=[
   team:[['راشد فهد الفهد','Rashed Fahad AlFahad','مدير القسم التقني','Head of Technical','m'],['فيّ فهد الفهد','Fay Fahad AlFahad','المساندة التقنية عند التكليف','Technical support when assigned','a']],
   tabs:['apps','work','exec','notes','how']},
  {id:'pr',c:'#E8628C',ar:'العلاقات العامة والتواصل',en:'Public Relations & Communications',
-  team:[['فيّ فهد الفهد','Fay Fahad AlFahad','مديرة العلاقات العامة والتواصل','Head of PR & Communications','m']],
+  team:[['فيّ فهد الفهد','Fay Fahad AlFahad','مديرة العلاقات العامة والتواصل','Head of PR & Communications','m'],['عبدالرحمن فهد الفهد','Abdulrahman Fahad AlFahad','مساعد العلاقات العامة والتواصل','PR & Communications assistant','a']],
   tabs:['events','work','exec','notes','how']},
  {id:'fin',c:'#33C27F',ar:'المحاسبة',en:'Accounting',
-  team:[['فيصل فهد الفهد','Faisal Fahad AlFahad','المحاسبة والشؤون المالية','Accounting & Finance','m'],['عبدالرحمن فهد الفهد','Abdulrahman Fahad AlFahad','الإشراف المالي (المدير العام)','Financial oversight (General Manager)','s']],
+  team:[['فيصل فهد الفهد','Faisal Fahad AlFahad','المحاسبة والشؤون المالية','Accounting & Finance','m'],['عبدالرحمن فهد الفهد','Abdulrahman Fahad AlFahad','المدير العام','General Manager','a']],
   tabs:['cap','work','exec','notes','how']}];
 const TABN={apps:['التطبيقات','Apps'],work:['قيد العمل','In progress'],exec:['قيد التنفيذ','In execution'],notes:['ملاحظات','Notes'],how:['آلية العمل','How we work'],events:['الفعاليات والجدولة','Events'],cap:['رأس المال','Capital']};
 let TD=null,TST='idle',TME=null,TREQ=null,DV=null,DT=null,tLoading=null;
@@ -495,8 +505,8 @@ function tStatus(){const A=lang==='ar';
 function deptHome(){const A=lang==='ar';
  return `${meetBar()}${tStatus()}<div class="tdepts">${DEPTS.map(d=>{const m=d.team.find(x=>x[4]==='m'),s=d.team.find(x=>x[4]!=='m');const w=itemsOf(d.id,'work').length+itemsOf(d.id,'exec').length,nn=listOf(d.id,'notes').length;
   return `<button class="tdept" data-a="tOpen" data-v="${d.id}" style="--c:${d.c}"><span class="ti">${TI[d.id]}</span><b class="dn">${A?d.ar:d.en}</b>
-  <span class="pp"><span class="r">${A?'المدير':'Head'}</span><span class="nm">${he(A?m[0]:m[1])}</span><span class="rl">${he(A?m[2]:m[3])}</span></span>
-  ${s?`<span class="pp"><span class="r">${s[4]==='s'?(A?'إشراف':'Oversight'):(A?'المساعد':'Assistant')}</span><span class="nm">${he(A?s[0]:s[1])}</span><span class="rl">${he(A?s[2]:s[3])}</span></span>`:''}
+  <span class="pp"><span class="r">${A?'مدير القسم':'Head of department'}</span><span class="nm">${he(A?m[0]:m[1])}</span><span class="rl">${he(A?m[2]:m[3])}</span></span>
+  ${s?`<span class="pp"><span class="r">${A?'مساعد مدير القسم':'Assistant head'}</span><span class="nm">${he(A?s[0]:s[1])}</span><span class="rl">${he(A?s[2]:s[3])}</span></span>`:''}
   ${TST==='ok'&&(w||nn)?`<span class="cnt">${w?`<i>${w} ${A?'شغل':'tasks'}</i>`:''}${nn?`<i>${nn} ${A?'ملاحظة':'notes'}</i>`:''}</span>`:''}</button>`}).join('')}</div>`}
 function appsList(done){const A=lang==='ar';const L=APPS.filter(a=>appDone(a.k)===done);
  if(!L.length)return `<div class="tempty">${done?(A?'ما في تطبيقات منتهية للحين. لما يخلص تطبيق من التطوير، ينتقل هني.':'No finished apps yet. When an app is done in Development, it moves here.'):(A?'كل التطبيقات انتهت 🎉':'All apps are finished 🎉')}</div>`;
@@ -517,7 +527,7 @@ function deptPage(){const A=lang==='ar';const d=dOf(DV);if(!d){DV=null;return de
  const canAdd=TST==='ok'&&['notes','work','exec','events'].includes(DT),canEd=TST==='ok'&&isAdm()&&(DT==='how'||DT==='cap');
  return `<div class="tpage" style="--c:${d.c}">
  <div class="thead"><button class="tbk" data-a="tBack" aria-label="${A?'رجوع':'Back'}">${TI.back}</button><span class="ti">${TI[d.id]}</span><b>${A?d.ar:d.en}</b></div>
- <div class="tteam">${d.team.map(p=>`<div class="tp"><span class="r">${p[4]==='m'?(A?'المدير':'Head'):p[4]==='s'?(A?'إشراف':'Oversight'):(A?'المساعد':'Assistant')}</span><b>${he(A?p[0]:p[1])}</b><small>${he(A?p[2]:p[3])}</small></div>`).join('')}</div>
+ <div class="tteam">${d.team.map(p=>`<div class="tp"><span class="r">${p[4]==='m'?(A?'مدير القسم':'Head of department'):(A?'مساعد مدير القسم':'Assistant head')}</span><b>${he(A?p[0]:p[1])}</b><small>${he(A?p[2]:p[3])}</small></div>`).join('')}</div>
  <div class="ttabs" style="--n:${d.tabs.length}">${d.tabs.map(k=>`<button class="${DT===k?'on':''}" data-a="tTab" data-v="${k}">${TABN[k][A?0:1]}</button>`).join('')}</div>
  <div class="tbody">${body}</div>
  ${canAdd?`<button class="tadd" data-a="tAdd">${TI.plus}${DT==='notes'?(A?'أضف ملاحظة':'Add a note'):DT==='events'?(A?'أضف فعالية':'Add an event'):(A?'أضف شغلة':'Add a task')}</button>`:''}

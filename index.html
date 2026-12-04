@@ -273,6 +273,50 @@ html,body{overscroll-behavior-y:none}
 .gate .lng{height:44px!important;padding:0 14px!important;border-radius:22px}
 .gate .eye{width:44px;right:2px}
 .gate .glinks button{min-height:44px}
+/* ===== أقسام الشركة ===== */
+.tdhome{flex:1.6 1 0;min-height:0;display:flex;flex-direction:column;gap:8px}
+.tmeet{flex:none;display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:8px 12px;border-radius:18px;text-align:start;background:linear-gradient(100deg,color-mix(in srgb,var(--gold) 22%,var(--card)),var(--card) 70%);border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line))}
+.tmeet .ti{width:36px;height:36px;flex:none;border-radius:11px;background:var(--gold);color:#0E1B3D;display:flex;align-items:center;justify-content:center}.tmeet .ti svg{width:20px;height:20px}
+.tmeet .tx{flex:1;display:flex;flex-direction:column;line-height:1.3}.tmeet small{font-size:11.5px;color:var(--muted);font-weight:600}.tmeet b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tmeet em{font-style:normal;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tmeet .tn{flex:none;font-size:12px;font-weight:700;background:var(--line);border-radius:99px;padding:2px 8px}
+.tnote{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.tnote button{flex:none;min-height:44px;padding:0 14px;border-radius:12px;background:var(--gold);color:#0E1B3D;font-weight:700;font-size:13.5px}
+.tdepts{flex:1 1 0;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:8px}
+.tdept{--c:#F5B800;position:relative;overflow:hidden;min-height:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 11px;border-radius:20px;text-align:start;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 18%,var(--card)),var(--card) 68%);border:1px solid color-mix(in srgb,var(--c) 30%,var(--line))}
+.tdept:active{transform:scale(.985)}
+.tdept .ti{width:34px;height:34px;border-radius:11px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c);display:flex;align-items:center;justify-content:center}.tdept .ti svg{width:20px;height:20px}
+.tdept .dn{font-size:15px;line-height:1.25;color:var(--ink)}
+.tdept .pp{display:flex;flex-direction:column;line-height:1.25;margin-top:2px}.tdept .pp .r{font-size:10.5px;color:var(--c);font-weight:700}.tdept .pp .nm{font-size:12.5px;font-weight:600}.tdept .pp .rl{font-size:10.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.tdept .cnt{margin-top:auto;display:flex;gap:4px;flex-wrap:wrap}.tdept .cnt i{font-style:normal;font-size:10.5px;font-weight:700;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--ink);border-radius:99px;padding:1px 7px}
+.tpage{--c:#F5B800;flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:8px}
+.thead{flex:none;display:flex;align-items:center;gap:8px;min-height:48px}
+.tbk{width:44px;height:44px;flex:none;border-radius:13px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}.tbk svg{width:22px;height:22px}[dir=rtl] .tbk svg{transform:scaleX(-1)}
+.thead .ti{width:34px;height:34px;border-radius:11px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c);display:flex;align-items:center;justify-content:center}.thead .ti svg{width:20px;height:20px}
+.thead b{font-size:18px}
+.tteam{flex:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px}
+.tp{display:flex;flex-direction:column;line-height:1.3;padding:8px 10px;border-radius:14px;background:var(--card);border:1px solid var(--line)}.tp .r{font-size:10.5px;font-weight:700;color:var(--c)}.tp b{font-size:13.5px}.tp small{font-size:11px;color:var(--muted)}
+.ttabs{flex:none;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;background:var(--line);border-radius:14px;padding:4px}
+.ttabs button{min-height:40px;border-radius:11px;font-size:12px;font-weight:600;line-height:1.15;padding:2px 3px;color:var(--muted)}.ttabs button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.tbody{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:6px}
+.tsub{margin:0 2px;font-size:12px;color:var(--muted)}
+.tbody .tapps{flex:none}
+.tappw{position:relative;display:flex;flex-direction:column;gap:4px;min-height:0}.tappw .app{flex:1}
+.tmv{min-height:36px;border-radius:10px;font-size:11.5px;font-weight:700;background:var(--line);color:var(--ink)}
+.tlist{display:flex;flex-direction:column;gap:6px}
+.titem{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.titem .tx{flex:1;display:flex;flex-direction:column;line-height:1.35}.titem b{font-weight:600;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.titem small{font-size:11px;color:var(--muted)}
+.tmini{flex:none;min-height:36px;min-width:44px;padding:0 10px;border-radius:10px;background:color-mix(in srgb,var(--c,#F5B800) 20%,transparent);font-size:12px;font-weight:700}
+.tdel{flex:none;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--muted)}.tdel svg{width:17px;height:17px}
+.tempty{padding:22px 12px;text-align:center;color:var(--muted);font-size:13.5px;border-radius:14px;border:1px dashed var(--line)}
+.thow{padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:14px;line-height:1.7;white-space:normal}
+.tcap{padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:4px}.tcap small{color:var(--muted);font-size:12px}.tcap b{font-size:17px}.tcap .pct{align-self:flex-start;font-weight:800;font-size:15px;color:#0E1B3D;background:var(--c);border-radius:99px;padding:2px 10px}.tcap p{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+.tadd{flex:none;min-height:48px;border-radius:14px;background:var(--c);color:#0E1B3D;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px}.tadd svg{width:19px;height:19px}.tadd.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.tsh .tin{width:100%;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:15px/1.5 "Readex Pro",sans-serif;padding:10px 12px;margin-top:6px;outline:none;resize:vertical;min-height:46px}
+.tsh .tin:focus{border-color:var(--gold)}
+.tsh .terr{color:#E5484D;font-size:13px;margin:6px 2px 0;min-height:0}
+.tsh .tlist{max-height:34vh;overflow-y:auto;margin-top:6px}
+.treq{flex:none;min-height:44px;border-radius:14px;background:var(--card);border:1px solid var(--gold);font-weight:700;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:6px}.treq svg{width:18px;height:18px}
+@media (min-width:760px){.tdhome{flex:none}.tdepts{grid-template-columns:repeat(4,1fr);grid-auto-rows:auto;flex:none}.tdept{padding:16px;gap:8px;min-height:230px}.tdept .dn{font-size:17px}.tpage{flex:none}.tbody{flex:none;overflow:visible}.tteam{grid-template-columns:repeat(auto-fit,minmax(220px,280px))}.tlist{display:grid;grid-template-columns:1fr 1fr;gap:8px}}
 </style>
 </head>
 <body>
@@ -308,8 +352,8 @@ const applyTheme=()=>{if(theme==='auto')document.documentElement.removeAttribute
 const t=k=>T[lang][k];
 function home(){document.documentElement.lang=lang;document.documentElement.dir=t('dir');
  return `<div class="wrap">
- <header class="top"><button class="gear" data-a="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="gear srch" data-a="search" aria-label="${lang==='ar'?'بحث':'Search'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>${MARK}<p class="slog">${t('tag')}</p></header>
- <div class="${layout==='list'?'list':'grid'}">${APPS.map(a=>{const L=a[lang];return `<a class="app" data-k="${a.k}" href="${a.url}" style="--c:${a.c};--c2:${a.c2}"><img src="${ICON[a.k]}" alt=""><span class="tx"><b><span class="${a.lat===1||(a.lat==='en'&&lang==='en')?'lat':''}">${L[0]}</span><em>${L[1]}</em></b><small>${L[2]}</small></span><span class="go">${ARW}</span></a>`}).join('')}</div>
+ ${DV?'':`<header class="top"><button class="gear" data-a="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="gear srch" data-a="search" aria-label="${lang==='ar'?'بحث':'Search'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>${MARK}<p class="slog">${t('tag')}</p></header>`}
+ ${DV?deptPage():`<div class="tdhome">${deptHome()}${isAdm()&&TREQ&&Object.keys(TREQ).length?`<button class="treq" data-a="tTeam">${TI.team}${lang==='ar'?'طلبات انضمام للفريق':'Team join requests'} (${Object.keys(TREQ).length})</button>`:''}</div>`}
  <div class="foot"><span>© ${new Date().getFullYear()} FIKKHA</span>${(()=>{try{const a=JSON.parse(localStorage.getItem('fikkha_account')||'null');return a?`<span class="em" dir="ltr">${a.email.replace(/[<>&"]/g,'')}</span>`:''}catch(e){return ''}})()}·<button data-a="about">${t('about')}</button>·<button data-a="out">${t('gOut')}</button></div>
  </div>`}
 /* ===== QR (byte mode, ECC M, v1–10) — مولّد داخلي بدون إنترنت ===== */
@@ -384,7 +428,150 @@ function policiesSheet(){const A=lang==='ar';const S=(h,p)=>`<h4>${h}</h4><p>${p
 function about(){return `<div class="bg" data-a="close"><div class="sh"><div class="grab"></div><span class="logo inkl" style="font-size:30px;color:var(--ink)">${SYM}${MARK.replace('class="mark"','class="mark" style="color:var(--ink)"')}</span><p>${t('aboutT')}</p><div class="kv"><span>${t('owner')}</span><b>${t('ownerV')}</b></div><div class="kv"><span>${t('apps')}</span><b>${t('appsV')}</b></div><div class="kv"><span>${t('trial')}</span><b>✓</b></div><button class="ok" data-a="closeBtn">${t('ok')}</button></div></div>`}
 const root=document.getElementById('root'),modal=document.getElementById('modal');
 const fit=()=>{const p=document.querySelector('.top p.slog');if(!p||lang!=='en')return;let f=13;p.style.fontSize=f+'px';while(p.scrollWidth>p.clientWidth+1&&f>9){f-=.5;p.style.fontSize=f+'px'}};
-const render=()=>{root.innerHTML=home();fit()};addEventListener('resize',fit);
+/* ===== أقسام الشركة: الاجتماع الجاي + ٤ أقسام، وكل قسم فيه فريقه وملاحظاته وشغله =====
+   البيانات (الملاحظات، المهام، الاجتماعات، رأس المال) تنحفظ في Firebase (مشروع MURAFAAT) تحت fikkha/،
+   وما يقرأها إلا أعضاء الفريق اللي وافق عليهم المدير العام — ما في أي بيانات حساسة داخل هذا الكود. */
+const TFB={key:'AIzaSyByoJGFA6WSH5IXgZ4rxbNITx2Oqnjai1A',db:'https://murafaat-1a91d-default-rtdb.europe-west1.firebasedatabase.app',admin:'dentistalfahad@gmail.com'};
+const he=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TI={
+ dev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg>',
+ tech:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
+ pr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+ fin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg>',
+ cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+ back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+ ed:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
+ team:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg>'};
+/* الأقسام حسب ورقة الشراكة (١ ديسمبر ٢٠٢٦) — الأسماء والمسميات فقط */
+const DEPTS=[
+ {id:'dev',c:'#F5B800',ar:'المبيعات والتطوير',en:'Sales & Development',
+  team:[['عبدالرحمن فهد الفهد','Abdulrahman Fahad AlFahad','المدير العام ومدير المبيعات والتطوير','General Manager · Head of Sales & Development','m'],['فيصل فهد الفهد','Faisal Fahad AlFahad','مساندة المبيعات والتطوير','Sales & Development support','a']],
+  tabs:['apps','work','exec','notes','how']},
+ {id:'tech',c:'#4FA3FF',ar:'القسم التقني',en:'Technical',
+  team:[['راشد فهد الفهد','Rashed Fahad AlFahad','مدير القسم التقني','Head of Technical','m'],['فيّ فهد الفهد','Fay Fahad AlFahad','المساندة التقنية عند التكليف','Technical support when assigned','a']],
+  tabs:['apps','work','exec','notes','how']},
+ {id:'pr',c:'#E8628C',ar:'العلاقات العامة والتواصل',en:'Public Relations & Communications',
+  team:[['فيّ فهد الفهد','Fay Fahad AlFahad','مديرة العلاقات العامة والتواصل','Head of PR & Communications','m']],
+  tabs:['events','work','exec','notes','how']},
+ {id:'fin',c:'#33C27F',ar:'المحاسبة',en:'Accounting',
+  team:[['فيصل فهد الفهد','Faisal Fahad AlFahad','المحاسبة والشؤون المالية','Accounting & Finance','m'],['عبدالرحمن فهد الفهد','Abdulrahman Fahad AlFahad','الإشراف المالي (المدير العام)','Financial oversight (General Manager)','s']],
+  tabs:['cap','work','exec','notes','how']}];
+const TABN={apps:['التطبيقات','Apps'],work:['قيد العمل','In progress'],exec:['قيد التنفيذ','In execution'],notes:['ملاحظات','Notes'],how:['آلية العمل','How we work'],events:['الفعاليات والجدولة','Events'],cap:['رأس المال','Capital']};
+let TD=null,TST='idle',TME=null,TREQ=null,DV=null,DT=null,tLoading=null;
+const TA=()=>{try{return JSON.parse(localStorage.getItem('fikkha_account')||'null')}catch(e){return null}};
+const isAdm=()=>{const a=TA();return !!a&&String(a.email||'').toLowerCase()===TFB.admin};
+const TX=(a,e)=>lang==='ar'?a:e;
+async function tTok(){const a=TA();if(!a||!a.rt)throw new Error('nologin');if(a.idt&&a.exp>Date.now()+60000)return a.idt;
+ let r,j;try{r=await fetch('https://securetoken.googleapis.com/v1/token?key='+TFB.key,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(a.rt)});j=await r.json()}catch(e){throw new Error('net')}
+ if(!r.ok)throw new Error('nologin');a.idt=j.id_token;a.rt=j.refresh_token;a.exp=Date.now()+(+j.expires_in||3600)*1000;a.uid=j.user_id||a.uid;try{localStorage.setItem('fikkha_account',JSON.stringify(a))}catch(e){}return a.idt}
+async function tdb(path,method,body){const t=await tTok();let r;try{r=await fetch(TFB.db+'/fikkha/'+path+'.json?auth='+encodeURIComponent(t),{method:method||'GET',headers:body!==undefined?{'Content-Type':'application/json'}:{},body:body!==undefined?JSON.stringify(body):undefined})}catch(e){throw new Error('net')}
+ if(r.status===401||r.status===403)throw new Error('denied');if(!r.ok)throw new Error('net');return r.json()}
+async function tLoad(force){if(tLoading&&!force)return tLoading;tLoading=(async()=>{const a=TA();
+ if(!a||!a.rt){TST='nologin';return}
+ try{if(!TME){TME=isAdm()?{ok:1}:await tdb('members/'+a.uid)}
+  if(!TME){const rq=await tdb('requests/'+a.uid).catch(()=>null);TST=rq?'pending':'join';return}
+  TD=(await tdb('data'))||{};TST='ok';if(isAdm())TREQ=await tdb('requests').catch(()=>null)}
+ catch(e){TST=e.message==='nologin'?'nologin':e.message==='denied'?(TME?'err':'join'):'err'}})();
+ try{await tLoading}finally{tLoading=null;if(root.innerHTML&&!document.querySelector('.gate:not(.out)')&&(!modal.innerHTML||modal.querySelector('.tm-live')))render()}}
+const dOf=id=>DEPTS.find(d=>d.id===id);
+const dd=id=>((TD&&TD.depts)||{})[id]||{};
+const listOf=(id,k)=>Object.entries(dd(id)[k]||{}).map(([i,v])=>Object.assign({id:i},v||{})).sort((a,b)=>(b.at||0)-(a.at||0));
+const itemsOf=(id,st)=>listOf(id,'items').filter(x=>x.st===st);
+const fmtWhen=v=>{if(!v)return '';const d=new Date(v);if(isNaN(d))return he(v);return d.toLocaleString(lang==='ar'?'ar-KW':'en-GB',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})};
+const appDone=k=>!!(TD&&TD.apps&&TD.apps[k]==='done');
+function nextMeet(){const m=(TD&&TD.meeting)||{};const now=Date.now();const ex=Object.entries(m.extra||{}).map(([i,v])=>Object.assign({id:i},v)).filter(x=>x.when&&new Date(x.when).getTime()>now-3600000).sort((a,b)=>new Date(a.when)-new Date(b.when));return {fixed:m.fixed||'',ex}}
+function meetBar(){const A=lang==='ar';if(TST!=='ok')return '';const {fixed,ex}=nextMeet();const n=ex[0];
+ const main=n?`${he(n.t||(A?'اجتماع إضافي':'Extra meeting'))} · ${fmtWhen(n.when)}`:fixed?he(fixed):(A?'الاجتماع الثابت — يحدد لاحقاً':'Regular meeting — time to be set');
+ return `<button class="tmeet" data-a="tMeet"><span class="ti">${TI.cal}</span><span class="tx"><small>${A?'الاجتماع الجاي':'Next meeting'}</small><b>${main}</b>${n&&fixed?`<em>${A?'الثابت: ':'Regular: '}${he(fixed)}</em>`:''}</span>${ex.length>1?`<span class="tn">+${ex.length-1}</span>`:''}</button>`}
+function tStatus(){const A=lang==='ar';
+ if(TST==='idle'||TST==='loading')return `<div class="tnote">${A?'لحظة…':'One moment…'}</div>`;
+ if(TST==='nologin')return `<div class="tnote">${A?'عشان تشوف شغل الأقسام، سجّل دخولك مرة وحدة بحسابك.':'To see the departments’ work, sign in once with your account.'}<button data-a="out">${A?'تسجيل الدخول':'Sign in'}</button></div>`;
+ if(TST==='join')return `<div class="tnote">${A?'حسابك للحين مو ضمن الفريق.':'Your account isn’t on the team yet.'}<button data-a="tJoin">${A?'اطلب الانضمام':'Ask to join'}</button></div>`;
+ if(TST==='pending')return `<div class="tnote">${A?'طلبك وصل للمدير العام — تقدر تشوف الأقسام بعد الموافقة.':'Your request is with the General Manager — you’ll see the departments once approved.'}</div>`;
+ if(TST==='err')return `<div class="tnote">${A?'ما قدرنا نجيب بيانات الفريق.':'Couldn’t load the team data.'}<button data-a="tRetry">${A?'حاول مرة ثانية':'Try again'}</button></div>`;
+ return ''}
+function deptHome(){const A=lang==='ar';
+ return `${meetBar()}${tStatus()}<div class="tdepts">${DEPTS.map(d=>{const m=d.team.find(x=>x[4]==='m'),s=d.team.find(x=>x[4]!=='m');const w=itemsOf(d.id,'work').length+itemsOf(d.id,'exec').length,nn=listOf(d.id,'notes').length;
+  return `<button class="tdept" data-a="tOpen" data-v="${d.id}" style="--c:${d.c}"><span class="ti">${TI[d.id]}</span><b class="dn">${A?d.ar:d.en}</b>
+  <span class="pp"><span class="r">${A?'المدير':'Head'}</span><span class="nm">${he(A?m[0]:m[1])}</span><span class="rl">${he(A?m[2]:m[3])}</span></span>
+  ${s?`<span class="pp"><span class="r">${s[4]==='s'?(A?'إشراف':'Oversight'):(A?'المساعد':'Assistant')}</span><span class="nm">${he(A?s[0]:s[1])}</span><span class="rl">${he(A?s[2]:s[3])}</span></span>`:''}
+  ${TST==='ok'&&(w||nn)?`<span class="cnt">${w?`<i>${w} ${A?'شغل':'tasks'}</i>`:''}${nn?`<i>${nn} ${A?'ملاحظة':'notes'}</i>`:''}</span>`:''}</button>`}).join('')}</div>`}
+function appsList(done){const A=lang==='ar';const L=APPS.filter(a=>appDone(a.k)===done);
+ if(!L.length)return `<div class="tempty">${done?(A?'ما في تطبيقات منتهية للحين. لما يخلص تطبيق من التطوير، ينتقل هني.':'No finished apps yet. When an app is done in Development, it moves here.'):(A?'كل التطبيقات انتهت 🎉':'All apps are finished 🎉')}</div>`;
+ return `${done?'':`<p class="tsub">${A?'مشروع مبدئي — كل التطبيقات نسخ تجريبية قيد التطوير.':'Early project — all apps are trial versions in development.'}</p>`}<div class="${layout==='list'?'list':'grid'} tapps">${L.map(a=>{const Lx=a[lang];return `<div class="tappw"><a class="app" data-k="${a.k}" href="${a.url}" style="--c:${a.c};--c2:${a.c2}"><img src="${ICON[a.k]}" alt=""><span class="tx"><b><span class="${a.lat===1||(a.lat==='en'&&lang==='en')?'lat':''}">${Lx[0]}</span><em>${Lx[1]}</em></b><small>${Lx[2]}</small></span><span class="go">${ARW}</span></a>${isAdm()&&TST==='ok'?`<button class="tmv" data-a="tAppMove" data-v="${a.k}">${done?(A?'رجّعه للتطوير':'Back to dev'):(A?'انتهى ← التقني':'Done → Technical')}</button>`:''}</div>`}).join('')}</div>`}
+function tList(id,k,st){const A=lang==='ar';const L=k==='notes'?listOf(id,'notes'):itemsOf(id,st);const me=(TA()||{}).uid;
+ if(!L.length)return `<div class="tempty">${k==='notes'?(A?'ما في ملاحظات للحين.':'No notes yet.'):st==='event'?(A?'ما في فعاليات مجدولة.':'No events scheduled.'):(A?'ما في شي هني للحين.':'Nothing here yet.')}</div>`;
+ return `<div class="tlist">${L.map(x=>`<div class="titem"><div class="tx"><b>${he(x.t)}</b><small>${x.when?fmtWhen(x.when)+' · ':''}${he(x.by||'')}${x.at?' · '+new Date(x.at).toLocaleDateString(lang==='ar'?'ar-KW':'en-GB',{day:'numeric',month:'short'}):''}</small></div>
+  ${k!=='notes'&&st!=='event'?`<button class="tmini" data-a="tMove" data-v="${id}|${x.id}|${st==='work'?'exec':st==='exec'?'done':'work'}">${st==='work'?(A?'للتنفيذ':'→ Exec'):st==='exec'?(A?'✓ تم':'✓ Done'):(A?'رجّع':'Undo')}</button>`:''}
+  ${x.uid===me||isAdm()?`<button class="tdel" data-a="tDel" data-v="${id}|${k==='notes'?'notes':'items'}|${x.id}" aria-label="${A?'حذف':'Delete'}">${TI.x}</button>`:''}</div>`).join('')}</div>`}
+function deptPage(){const A=lang==='ar';const d=dOf(DV);if(!d){DV=null;return deptHome()}if(!DT||!d.tabs.includes(DT))DT=d.tabs[0];
+ let body='';
+ if(TST!=='ok'&&DT!=='apps')body=tStatus();
+ else if(DT==='apps')body=(TST==='ok'?'':tStatus())+appsList(d.id==='tech');
+ else if(DT==='notes')body=tList(d.id,'notes');
+ else if(DT==='work'||DT==='exec'||DT==='events')body=tList(d.id,'items',DT==='events'?'event':DT);
+ else if(DT==='how'){const h=dd(d.id).how||'';body=h?`<div class="thow">${he(h).replace(/\n/g,'<br>')}</div>`:`<div class="tempty">${A?'آلية العمل للحين ما انكتبت.':'The way of working isn’t written yet.'}</div>`}
+ else if(DT==='cap'){const c=dd(d.id).capital;body=c&&(c.name||c.note)?`<div class="tcap"><small>${A?'المساهمة في رأس المال':'Capital contribution'}</small><b>${he(c.name||'')}</b>${c.pct?`<span class="pct">${he(c.pct)}</span>`:''}${c.note?`<p>${he(c.note).replace(/\n/g,'<br>')}</p>`:''}</div>`:`<div class="tempty">${A?'بيانات رأس المال للحين ما انضافت.':'Capital details haven’t been added yet.'}</div>`}
+ const canAdd=TST==='ok'&&['notes','work','exec','events'].includes(DT),canEd=TST==='ok'&&isAdm()&&(DT==='how'||DT==='cap');
+ return `<div class="tpage" style="--c:${d.c}">
+ <div class="thead"><button class="tbk" data-a="tBack" aria-label="${A?'رجوع':'Back'}">${TI.back}</button><span class="ti">${TI[d.id]}</span><b>${A?d.ar:d.en}</b></div>
+ <div class="tteam">${d.team.map(p=>`<div class="tp"><span class="r">${p[4]==='m'?(A?'المدير':'Head'):p[4]==='s'?(A?'إشراف':'Oversight'):(A?'المساعد':'Assistant')}</span><b>${he(A?p[0]:p[1])}</b><small>${he(A?p[2]:p[3])}</small></div>`).join('')}</div>
+ <div class="ttabs" style="--n:${d.tabs.length}">${d.tabs.map(k=>`<button class="${DT===k?'on':''}" data-a="tTab" data-v="${k}">${TABN[k][A?0:1]}</button>`).join('')}</div>
+ <div class="tbody">${body}</div>
+ ${canAdd?`<button class="tadd" data-a="tAdd">${TI.plus}${DT==='notes'?(A?'أضف ملاحظة':'Add a note'):DT==='events'?(A?'أضف فعالية':'Add an event'):(A?'أضف شغلة':'Add a task')}</button>`:''}
+ ${canEd?`<button class="tadd ghost" data-a="tEdit">${TI.ed}${A?'تعديل':'Edit'}</button>`:''}
+ </div>`}
+function tSheet(title,inner){return `<div class="bg tm-live" data-a="close"><div class="sh sets tsh"><div class="grab"></div><h3>${title}</h3>${inner}</div></div>`}
+function tAddSheet(){const A=lang==='ar';const ev=DT==='events';
+ return tSheet(DT==='notes'?(A?'ملاحظة جديدة':'New note'):ev?(A?'فعالية جديدة':'New event'):(A?'شغلة جديدة':'New task'),
+ `<textarea id="tT" class="tin" rows="3" maxlength="600" dir="auto" placeholder="${DT==='notes'?(A?'اكتب ملاحظتك…':'Write your note…'):(A?'وش الشغلة؟':'What is it?')}"></textarea>
+ ${ev||DT!=='notes'?`<p class="sl">${A?'الموعد':'When'}${ev?'':(A?' (اختياري)':' (optional)')}</p><input id="tW" class="tin" type="datetime-local">`:''}
+ <p class="terr" id="tE"></p><button class="ok" data-a="tSave">${A?'حفظ':'Save'}</button>`)}
+function tMeetSheet(){const A=lang==='ar';const {fixed,ex}=nextMeet();const adm=isAdm();
+ return tSheet(A?'الاجتماعات':'Meetings',
+ `<p class="sl">${A?'الاجتماع الثابت':'Regular meeting'}</p>${adm?`<input id="tF" class="tin" maxlength="120" dir="auto" value="${he(fixed)}" placeholder="${A?'مثلاً: كل أحد ٨ مساءً — يحدد لاحقاً':'e.g. Every Sunday 8 pm — to be set'}">`:`<div class="thow">${fixed?he(fixed):(A?'يحدد لاحقاً':'To be set')}</div>`}
+ <p class="sl">${A?'اجتماعات إضافية':'Extra meetings'}</p>
+ ${ex.length?`<div class="tlist">${ex.map(x=>`<div class="titem"><div class="tx"><b>${he(x.t)}</b><small>${fmtWhen(x.when)}</small></div>${adm?`<button class="tdel" data-a="tMeetDel" data-v="${x.id}">${TI.x}</button>`:''}</div>`).join('')}</div>`:`<div class="tempty">${A?'ما في اجتماعات إضافية.':'No extra meetings.'}</div>`}
+ ${adm?`<input id="tMT" class="tin" maxlength="120" dir="auto" placeholder="${A?'عنوان الاجتماع الإضافي (مثلاً: مشروع نهائي)':'Extra meeting title (e.g. final project)'}"><input id="tMW" class="tin" type="datetime-local"><p class="terr" id="tE"></p><button class="ok" data-a="tMeetSave">${A?'حفظ':'Save'}</button>`:`<button class="ok" data-a="closeBtn">${t('ok')}</button>`}`)}
+function tEditSheet(){const A=lang==='ar';const d=dd(DV);
+ if(DT==='cap'){const c=d.capital||{};return tSheet(A?'رأس المال':'Capital',`<p class="sl">${A?'الاسم':'Name'}</p><input id="tCN" class="tin" maxlength="120" dir="auto" value="${he(c.name||'')}"><p class="sl">${A?'النسبة':'Share'}</p><input id="tCP" class="tin" maxlength="20" dir="auto" value="${he(c.pct||'')}" placeholder="18%"><p class="sl">${A?'ملاحظة':'Note'}</p><textarea id="tCT" class="tin" rows="3" maxlength="800" dir="auto">${he(c.note||'')}</textarea><p class="terr" id="tE"></p><button class="ok" data-a="tEditSave">${A?'حفظ':'Save'}</button>`)}
+ return tSheet(TABN.how[A?0:1],`<textarea id="tH" class="tin" rows="8" maxlength="4000" dir="auto" placeholder="${A?'اكتب خطوات العمل في القسم…':'Write how this department works…'}">${he(d.how||'')}</textarea><p class="terr" id="tE"></p><button class="ok" data-a="tEditSave">${A?'حفظ':'Save'}</button>`)}
+function tTeamSheet(){const A=lang==='ar';const R=Object.entries(TREQ||{});
+ return tSheet(A?'طلبات الانضمام للفريق':'Team join requests',R.length?`<div class="tlist">${R.map(([u,r])=>`<div class="titem"><div class="tx"><b dir="ltr">${he(r.email)}</b><small>${r.at?new Date(r.at).toLocaleDateString(lang==='ar'?'ar-KW':'en-GB'):''}</small></div><button class="tmini" data-a="tApprove" data-v="${u}">${A?'قبول':'Approve'}</button><button class="tdel" data-a="tReject" data-v="${u}">${TI.x}</button></div>`).join('')}</div>`:`<div class="tempty">${A?'ما في طلبات.':'No requests.'}</div>`)}
+const tErr=m=>{const e=document.getElementById('tE');if(e)e.textContent=m};
+const tFail=x=>tErr(lang==='ar'?(x&&x.message==='denied'?'ما عندك صلاحية لهذا.':'ما انحفظ — تأكد من الإنترنت وحاول مرة ثانية.'):(x&&x.message==='denied'?'You don’t have permission for this.':'Not saved — check the internet and try again.'));
+const tBy=()=>{const a=TA()||{};return String(a.email||'').split('@')[0]};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(!/^t[A-Z]/.test(a))return;e.preventDefault();e.stopPropagation();const v=b.dataset.v;const A=lang==='ar';
+ if(a==='tOpen'){DV=v;DT=null;render();scrollTo(0,0)}
+ else if(a==='tBack'){DV=null;render()}
+ else if(a==='tTab'){DT=v;render()}
+ else if(a==='tRetry'){TST='loading';render();tLoad(true)}
+ else if(a==='tMeet'){modal.innerHTML=tMeetSheet()}
+ else if(a==='tAdd'){modal.innerHTML=tAddSheet();setTimeout(()=>{const i=document.getElementById('tT');i&&i.focus()},80)}
+ else if(a==='tEdit'){modal.innerHTML=tEditSheet()}
+ else if(a==='tTeam'){modal.innerHTML=tTeamSheet()}
+ else if(a==='tJoin'){const u=TA();try{await tdb('requests/'+u.uid,'PUT',{email:u.email,at:Date.now()});TST='pending';render()}catch(x){TST='err';render()}}
+ else if(a==='tSave'){const tx=(document.getElementById('tT').value||'').trim(),w=(document.getElementById('tW')||{}).value||'';if(!tx)return tErr(A?'اكتب شي أول.':'Write something first.');if(DT==='events'&&!w)return tErr(A?'اختار الموعد.':'Pick a date and time.');
+  b.disabled=true;const u=TA()||{};const rec={t:tx.slice(0,600),by:tBy(),uid:u.uid,at:Date.now()};if(w)rec.when=w;if(DT!=='notes')rec.st=DT==='events'?'event':DT;
+  try{await tdb('data/depts/'+DV+'/'+(DT==='notes'?'notes':'items'),'POST',rec);modal.innerHTML='';await tLoad(true)}catch(x){b.disabled=false;tFail(x)}}
+ else if(a==='tMove'){const [d,id,st]=v.split('|');try{await tdb('data/depts/'+d+'/items/'+id+'/st','PUT',st);await tLoad(true)}catch(x){}}
+ else if(a==='tDel'){const [d,k,id]=v.split('|');if(!confirm(A?'تحذفه؟':'Delete it?'))return;try{await tdb('data/depts/'+d+'/'+k+'/'+id,'DELETE');await tLoad(true)}catch(x){}}
+ else if(a==='tAppMove'){try{await tdb('data/apps/'+v,'PUT',appDone(v)?null:'done');await tLoad(true)}catch(x){}}
+ else if(a==='tEditSave'){b.disabled=true;try{if(DT==='cap')await tdb('data/depts/'+DV+'/capital','PUT',{name:document.getElementById('tCN').value.trim(),pct:document.getElementById('tCP').value.trim(),note:document.getElementById('tCT').value.trim()});else await tdb('data/depts/'+DV+'/how','PUT',document.getElementById('tH').value.trim());modal.innerHTML='';await tLoad(true)}catch(x){b.disabled=false;tFail(x)}}
+ else if(a==='tMeetSave'){const f=document.getElementById('tF').value.trim(),mt=document.getElementById('tMT').value.trim(),mw=document.getElementById('tMW').value;if(mt&&!mw)return tErr(A?'اختار موعد الاجتماع الإضافي.':'Pick the extra meeting’s date and time.');
+  b.disabled=true;try{await tdb('data/meeting/fixed','PUT',f);if(mw)await tdb('data/meeting/extra','POST',{t:mt||(A?'اجتماع إضافي':'Extra meeting'),when:mw,at:Date.now()});modal.innerHTML='';await tLoad(true)}catch(x){b.disabled=false;tFail(x)}}
+ else if(a==='tMeetDel'){try{await tdb('data/meeting/extra/'+v,'DELETE');await tLoad(true);modal.innerHTML=tMeetSheet()}catch(x){}}
+ else if(a==='tApprove'){const r=(TREQ||{})[v];try{await tdb('members/'+v,'PUT',{email:r.email,at:Date.now()});await tdb('requests/'+v,'DELETE');await tLoad(true);modal.innerHTML=tTeamSheet()}catch(x){}}
+ else if(a==='tReject'){try{await tdb('requests/'+v,'DELETE');await tLoad(true);modal.innerHTML=tTeamSheet()}catch(x){}}
+},true);
+setInterval(()=>{if(document.hidden||modal.innerHTML||!TA())return;if(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;tLoad(true)},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&TA())tLoad(true)});
+
+window.tReset=()=>{TD=null;TME=null;TREQ=null;TST='idle';DV=null;setTimeout(()=>tLoad(true),50)};
+const render=()=>{root.innerHTML=home();fit()};
+if(TA())setTimeout(()=>tLoad(),300);addEventListener('resize',fit);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
  if(a==='lang'){lang=lang==='ar'?'en':'ar';try{localStorage.setItem('fikkha_lang',lang)}catch(x){}render()}
  else if(a==='about')modal.innerHTML=about();
@@ -451,7 +638,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  else if(a==='sAll'){sAll=true;const i=document.getElementById('sq');document.getElementById('sres').innerHTML=sResults(i?i.value:'')}
  else if(a==='sGo'){const v=b.dataset.v;modal.innerHTML='';if(v==='settings')modal.innerHTML=settingsSheet();else if(v==='policies')modal.innerHTML=policiesSheet();else if(v==='about')modal.innerHTML=about();else if(v==='out'){const o=document.createElement('button');o.dataset.a='out';o.hidden=true;document.body.appendChild(o);o.click();o.remove()}}});
 const sp=document.createElement('div');sp.className='splash';sp.dataset.a='skip';sp.innerHTML=`<span class="bigsym">${SYM}</span>${MARK}<span class="en1">A Kuwaiti Digital Company</span><span class="site">WWW.FIKKHA.COM</span>`;document.body.appendChild(sp);
-const PH='d5061d85cd08b58eecf3de8bd86c418da288c1850c4805e5bea959541df04407',OK='fikkha_ok',AC='fikkha_account',FBK='AIzaSyD483W5dceCTHwALO5wkLlWe_lEDcZjH-M';
+const PH='d5061d85cd08b58eecf3de8bd86c418da288c1850c4805e5bea959541df04407',OK='fikkha_ok',AC='fikkha_account',FBK='AIzaSyByoJGFA6WSH5IXgZ4rxbNITx2Oqnjai1A';
 const EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const sha=async v=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('fikkha|'+v));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}};
@@ -480,8 +667,8 @@ document.addEventListener('submit',async e=>{const f=e.target;if(!f||f.id!=='gf'
  const em=document.getElementById('ge').value.trim(),pw=document.getElementById('gp').value;gEmail=em;
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return bad(t('gMail'));if(pw.length<6)return bad(k==='up'?t('gShort'):t('gBad'));
  const btn=f.querySelector('.go');btn.disabled=true;btn.textContent='…';
- try{const j=await idt(k==='up'?'signUp':'signInWithPassword',{email:em,password:pw,returnSecureToken:true});ls(AC,JSON.stringify({email:j.email||em,uid:j.localId,at:Date.now()}));enter()}catch(x){bad(x.message)}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a="out"]');if(!b)return;e.stopPropagation();ls(AC,null);gStep=codeOk()?'in':'code';showGate()},true);
+ try{const j=await idt(k==='up'?'signUp':'signInWithPassword',{email:em,password:pw,returnSecureToken:true});ls(AC,JSON.stringify({email:j.email||em,uid:j.localId,at:Date.now(),rt:j.refreshToken,idt:j.idToken,exp:Date.now()+(+j.expiresIn||3600)*1000}));if(window.tReset)window.tReset();enter()}catch(x){bad(x.message)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a="out"]');if(!b)return;e.stopPropagation();ls(AC,null);if(window.tReset)window.tReset();gStep=codeOk()?'in':'code';showGate()},true);
 let done=false;function end(){if(done)return;done=true;sp.classList.add('out');setTimeout(()=>sp.remove(),400)}
 if(codeOk()&&acct())render();else{gStep=codeOk()?'in':'code';showGate()}setTimeout(end,3000);
 }

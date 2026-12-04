@@ -724,6 +724,7 @@ let gate=null,gStep='code',gEmail='';
 const esc=v=>String(v||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pwBox=(id,ac)=>`<span class="in"><input id="${id}" class="pw" type="password" autocomplete="${ac}" placeholder="••••••"><button type="button" class="eye" data-g="eye" data-for="${id}">${EYE}</button></span>`;
 function gateHTML(err,ok){document.documentElement.lang=lang;document.documentElement.dir=t('dir');
+ if(gStep==='rp'){const A=lang==='ar';return `<button class="pill lng" data-g="lang">${t('lang')}</button><span class="gsym">${SYM}</span>${MARK}<h1>${A?'كلمة مرور جديدة':'New password'}</h1><p class="sub" dir="ltr">${esc(gEmail)}</p><form id="gf" data-k="rp" novalidate autocomplete="on"><input type="email" autocomplete="username" value="${esc(gEmail)}" hidden><label>${A?'كلمة المرور الجديدة (٦ أحرف أو أكثر)':'New password (6+ characters)'}${pwBox('gp','new-password')}</label><label>${A?'أعد كتابتها':'Type it again'}${pwBox('gp2','new-password')}</label><p class="err${ok?' okm':''}">${err||''}</p><button class="go" type="submit">${A?'احفظ كلمة المرور':'Save password'}</button></form><div class="glinks"><button data-g="in">${A?'رجوع لتسجيل الدخول':'Back to sign in'}</button></div>`}
  const n=gStep==='code'?1:2,head=`<button class="pill lng" data-g="lang">${t('lang')}</button><span class="gsym">${SYM}</span>${MARK}<div class="dots"><i class="${n===1?'on':'ok'}"></i><i class="${n===2?'on':''}"></i></div>`;
  let body;
  if(gStep==='code')body=`<h1>${t('gT')}</h1><p class="sub">${t('gS')}</p><form id="gf" data-k="code" novalidate autocomplete="off"><label>${t('gC')}${pwBox('gc','off')}</label><p class="err">${err||''}</p><button class="go" type="submit">${t('gCgo')}</button></form>`;
@@ -740,6 +741,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-g]')
  else if(g==='up'||g==='in'){gStep=g;showGate()}
  else if(g==='reset'){if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(gEmail))return bad(t('gMail'));try{await idt('sendOobCode',{requestType:'PASSWORD_RESET',email:gEmail});showGate(t('gSent'),1)}catch(x){bad(x.message)}}});
 document.addEventListener('submit',async e=>{const f=e.target;if(!f||f.id!=='gf')return;e.preventDefault();const k=f.dataset.k;
+ if(k==='rp'){const A=lang==='ar';const p1=document.getElementById('gp').value,p2=document.getElementById('gp2').value;if(p1.length<6)return bad(t('gShort'));if(p1!==p2)return bad(A?'كلمتين المرور مو متطابقتين':'Passwords don\'t match');const btn=f.querySelector('.go');btn.disabled=true;btn.textContent='…';
+  try{await idt('resetPassword',{oobCode:RP,newPassword:p1});RP=null;gStep='in';showGate(A?'تم تغيير كلمة المرور ✓ سجّل دخولك الحين':'Password changed ✓ Sign in now',1)}catch(x){bad(A?'الرابط انتهى أو انستخدم — اطلب رابط جديد مرة وحدة':'Link expired or used — request a new one once')}return}
  if(k==='code'){if(await sha(document.getElementById('gc').value.trim())!==PH)return bad(t('gCbad'));ls(OK,PH);if(acct())return enter();gStep='in';showGate();return}
  const em=document.getElementById('ge').value.trim(),pw=document.getElementById('gp').value;gEmail=em;
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return bad(t('gMail'));if(pw.length<6)return bad(k==='up'?t('gShort'):t('gBad'));
@@ -747,7 +750,9 @@ document.addEventListener('submit',async e=>{const f=e.target;if(!f||f.id!=='gf'
  try{const j=await idt(k==='up'?'signUp':'signInWithPassword',{email:em,password:pw,returnSecureToken:true});ls(AC,JSON.stringify({email:j.email||em,uid:j.localId,at:Date.now(),rt:j.refreshToken,idt:j.idToken,exp:Date.now()+(+j.expiresIn||3600)*1000}));if(window.tReset)window.tReset();enter()}catch(x){bad(x.message)}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a="out"]');if(!b)return;e.stopPropagation();ls(AC,null);if(window.tReset)window.tReset();gStep=codeOk()?'in':'code';showGate()},true);
 let done=false;function end(){if(done)return;done=true;sp.classList.add('out');setTimeout(()=>sp.remove(),400)}
-if(codeOk()&&acct())render();else{gStep=codeOk()?'in':'code';showGate()}setTimeout(end,3000);
+let RP=null;try{const q=new URLSearchParams(location.search);if(q.get('mode')==='resetPassword'&&q.get('oobCode')){RP=q.get('oobCode');history.replaceState(null,'',location.pathname)}}catch(e){}
+if(RP){gStep='rp';showGate();idt('resetPassword',{oobCode:RP}).then(j=>{gEmail=j.email||'';if(gStep==='rp')showGate()}).catch(()=>{if(gStep==='rp'){RP=null;gStep='in';showGate(lang==='ar'?'الرابط انتهى أو انستخدم — اطلب رابط جديد مرة وحدة':'Link expired or used — request a new one once')}})}
+else if(codeOk()&&acct())render();else{gStep=codeOk()?'in':'code';showGate()}setTimeout(end,3000);
 }
 </script>
 <script>

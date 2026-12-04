@@ -330,6 +330,22 @@ html,body{overscroll-behavior-y:none}
 
 .ttabs{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))!important}
 .tdept .leg{font-size:10.5px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border-radius:99px;padding:2px 8px;margin-top:2px}
+.tdeal{flex:none;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:7px 12px;border-radius:16px;text-align:start;background:var(--card);border:1px solid var(--line)}
+.tdeal .ti{width:32px;height:32px;flex:none;border-radius:10px;background:color-mix(in srgb,var(--gold) 20%,transparent);color:var(--gold);display:flex;align-items:center;justify-content:center}.tdeal .ti svg{width:18px;height:18px}
+.tdeal .tx{flex:1;display:flex;flex-direction:column;line-height:1.3;min-width:0}.tdeal b{font-size:14px}.tdeal small{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tdeal .tn{flex:none;font-size:11.5px;font-weight:700;color:#0E1B3D;background:var(--gold);border-radius:99px;padding:2px 8px}
+.tdwarn{flex:none;font-size:12px;line-height:1.6;color:var(--muted);padding:8px 10px;border-radius:12px;border:1px dashed color-mix(in srgb,var(--gold) 55%,var(--line))}
+.tsecs{display:flex;flex-direction:column;gap:6px}
+.tsec{border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.tsec summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:46px;padding:8px 12px;font-weight:700;font-size:14px}.tsec summary::-webkit-details-marker{display:none}
+.tsec summary .n{flex:none;min-width:24px;height:24px;border-radius:8px;background:color-mix(in srgb,var(--c,#F5B800) 18%,transparent);display:flex;align-items:center;justify-content:center;font-size:12px}
+.tsec summary .tt{flex:1}.tsec summary .op{flex:none;font-size:10.5px;font-weight:700;color:#8A5A00;background:#FFE7A3;border-radius:99px;padding:1px 7px}
+.tsec summary::after{content:"";flex:none;width:8px;height:8px;border-inline-end:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-top:-4px;transition:transform .2s}.tsec[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.tsec ul{margin:0;padding:0 30px 10px 14px;display:flex;flex-direction:column;gap:5px;font-size:13.5px;line-height:1.65}[dir=ltr] .tsec ul{padding:0 14px 10px 30px}
+.tsec li.open{color:#B07800;font-weight:600}
+.tsec.isopen{border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
+.thowh{margin:4px 2px 0;font-size:12px;font-weight:700;color:var(--muted)}
+@media (min-width:760px){.tsecs{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:8px}}
 .tlegal{margin-bottom:6px;grid-template-columns:1fr 1fr!important}.tlegal .tp:first-child{grid-column:1/-1;border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
 </style>
 </head>
@@ -457,6 +473,7 @@ const TI={
  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
  ed:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
+ deal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg>',
  team:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg>'};
 /* الأقسام حسب ورقة الشراكة (١ ديسمبر ٢٠٢٦) — الأسماء والمسميات فقط */
 const DEPTS=[
@@ -507,8 +524,20 @@ function tStatus(){const A=lang==='ar';
  if(TST==='pending')return `<div class="tnote">${A?'طلبك وصل للمدير العام — تقدر تشوف الأقسام بعد الموافقة.':'Your request is with the General Manager — you’ll see the departments once approved.'}</div>`;
  if(TST==='err')return `<div class="tnote">${A?'ما قدرنا نجيب بيانات الفريق.':'Couldn’t load the team data.'}<button data-a="tRetry">${A?'حاول مرة ثانية':'Try again'}</button></div>`;
  return ''}
+/* اتفاقية الشركاء: نصها كامل في قاعدة بيانات الفريق المحمية (data/contract) — ما في أي بند داخل هذا الكود */
+const dealOf=()=>(TD&&TD.contract&&Array.isArray(TD.contract.secs))?TD.contract:null;
+const isOpenTx=x=>/^باقي[:：]/.test(String(x||''));
+function secsHtml(L,first){return `<div class="tsecs">${L.map((s,i)=>{const op=s.k==='open';return `<details class="tsec${op?' isopen':''}"${first&&i===0?' open':''}><summary><span class="n">${s.i}</span><span class="tt">${he(s.t)}</span>${op?`<span class="op">${lang==='ar'?'قيد الحسم':'Open'}</span>`:''}</summary><ul>${(s.b||[]).map(x=>`<li${isOpenTx(x)?' class="open"':''}>${he(x)}</li>`).join('')}</ul></details>`}).join('')}</div>`}
+function dealBar(){const A=lang==='ar';const c=dealOf();if(TST!=='ok'||!c)return '';const op=c.secs.filter(s=>s.k==='open').length;
+ return `<button class="tdeal" data-a="tDeal"><span class="ti">${TI.deal}</span><span class="tx"><b>${A?'اتفاقية الشركاء':'Partners agreement'}</b><small>${he(c.ver||'')}${c.date?' · '+he(c.date):''}</small></span>${op?`<span class="tn">${op} ${A?'قيد الحسم':'open'}</span>`:''}</button>`}
+function dealPage(){const A=lang==='ar';const c=dealOf();if(!c){DV=null;return deptHome()}
+ const L=c.secs.map((s,i)=>Object.assign({i:i+1},s));
+ return `<div class="tpage">
+ <div class="thead"><button class="tbk" data-a="tBack" aria-label="${A?'رجوع':'Back'}">${TI.back}</button><span class="ti" style="color:var(--gold);background:color-mix(in srgb,var(--gold) 20%,transparent)">${TI.deal}</span><b>${A?'اتفاقية الشركاء':'Partners agreement'}</b></div>
+ ${c.warn?`<div class="tdwarn">${he(c.warn)}${A?'':' (The agreement text is in Arabic.)'}</div>`:''}
+ <div class="tbody">${secsHtml(L,false)}</div></div>`}
 function deptHome(){const A=lang==='ar';
- return `${meetBar()}${tStatus()}<div class="tdepts">${DEPTS.map(d=>{const m=d.team.find(x=>x[4]==='m'),s=d.team.find(x=>x[4]!=='m');const w=itemsOf(d.id,'work').length+itemsOf(d.id,'exec').length,nn=listOf(d.id,'notes').length;
+ return `${meetBar()}${dealBar()}${tStatus()}<div class="tdepts">${DEPTS.map(d=>{const m=d.team.find(x=>x[4]==='m'),s=d.team.find(x=>x[4]!=='m');const w=itemsOf(d.id,'work').length+itemsOf(d.id,'exec').length,nn=listOf(d.id,'notes').length;
   return `<button class="tdept" data-a="tOpen" data-v="${d.id}" style="--c:${d.c}"><span class="ti">${TI[d.id]}</span><b class="dn">${A?d.ar:d.en}</b>
   <span class="pp"><span class="r">${A?'مدير القسم':'Head of department'}</span><span class="nm">${he(A?m[0]:m[1])}</span><span class="rl">${he(A?m[2]:m[3])}</span></span>
   ${s?`<span class="pp"><span class="r">${A?'مساعد مدير القسم':'Assistant head'}</span><span class="nm">${he(A?s[0]:s[1])}</span><span class="rl">${he(A?s[2]:s[3])}</span></span>`:''}
@@ -522,14 +551,15 @@ function tList(id,k,st){const A=lang==='ar';const L=k==='notes'?listOf(id,'notes
  return `<div class="tlist">${L.map(x=>`<div class="titem"><div class="tx"><b>${he(x.t)}</b><small>${x.when?fmtWhen(x.when)+' · ':''}${he(x.by||'')}${x.at?' · '+new Date(x.at).toLocaleDateString(lang==='ar'?'ar-KW':'en-GB',{day:'numeric',month:'short'}):''}</small></div>
   ${k!=='notes'&&st!=='event'&&st!=='legal'?`<button class="tmini" data-a="tMove" data-v="${id}|${x.id}|${st==='work'?'exec':st==='exec'?'done':'work'}">${st==='work'?(A?'للتنفيذ':'→ Exec'):st==='exec'?(A?'✓ تم':'✓ Done'):(A?'رجّع':'Undo')}</button>`:''}
   ${x.uid===me||isAdm()?`<button class="tdel" data-a="tDel" data-v="${id}|${k==='notes'?'notes':'items'}|${x.id}" aria-label="${A?'حذف':'Delete'}">${TI.x}</button>`:''}</div>`).join('')}</div>`}
-function deptPage(){const A=lang==='ar';const d=dOf(DV);if(!d){DV=null;return deptHome()}if(!DT||!d.tabs.includes(DT))DT=d.tabs[0];
+function deptPage(){const A=lang==='ar';if(DV==='deal')return dealPage();const d=dOf(DV);if(!d){DV=null;return deptHome()}if(!DT||!d.tabs.includes(DT))DT=d.tabs[0];
  let body='';
  if(DT==='legal')body=`<div class="tteam tlegal">${(d.legal||[]).map(p=>`<div class="tp"><span class="r">⚖️ ${A?'القانونية':'Legal'}</span><b>${he(A?p[0]:p[1])}</b><small>${he(A?p[2]:p[3])}</small></div>`).join('')}</div>${TST==='ok'?tList(d.id,'items','legal'):tStatus()}`;
  else if(TST!=='ok'&&DT!=='apps')body=tStatus();
  else if(DT==='apps')body=(TST==='ok'?'':tStatus())+appsList(d.id==='tech');
  else if(DT==='notes')body=tList(d.id,'notes');
  else if(DT==='work'||DT==='exec'||DT==='events')body=tList(d.id,'items',DT==='events'?'event':DT);
- else if(DT==='how'){const h=dd(d.id).how||'';body=h?`<div class="thow">${he(h).replace(/\n/g,'<br>')}</div>`:`<div class="tempty">${A?'آلية العمل للحين ما انكتبت.':'The way of working isn’t written yet.'}</div>`}
+ else if(DT==='how'){const h=dd(d.id).how||'';const c=dealOf();const L=c?c.secs.map((s,i)=>Object.assign({i:i+1},s)).filter(s=>(s.d||[]).includes(d.id)).sort((x,y)=>(/^مهام/.test(y.t)?1:0)-(/^مهام/.test(x.t)?1:0)):[];
+  body=(h?`<div class="thow">${he(h).replace(/\n/g,'<br>')}</div>`:'')+(L.length?`<p class="thowh">${A?'من اتفاقية الشركاء':'From the partners agreement'}</p>${secsHtml(L,!h)}<button class="tadd ghost" data-a="tDeal">${TI.deal}${A?'الاتفاقية كاملة':'Full agreement'}</button>`:'')||`<div class="tempty">${A?'آلية العمل للحين ما انكتبت.':'The way of working isn’t written yet.'}</div>`}
  else if(DT==='cap'){const c=dd(d.id).capital;body=c&&(c.name||c.note)?`<div class="tcap"><small>${A?'المساهمة في رأس المال':'Capital contribution'}</small><b>${he(c.name||'')}</b>${c.pct?`<span class="pct">${he(c.pct)}</span>`:''}${c.note?`<p>${he(c.note).replace(/\n/g,'<br>')}</p>`:''}</div>`:`<div class="tempty">${A?'بيانات رأس المال للحين ما انضافت.':'Capital details haven’t been added yet.'}</div>`}
  const canAdd=TST==='ok'&&['notes','work','exec','events','legal'].includes(DT),canEd=TST==='ok'&&isAdm()&&(DT==='how'||DT==='cap');
  return `<div class="tpage" style="--c:${d.c}">
@@ -563,6 +593,7 @@ const tBy=()=>{const a=TA()||{};return String(a.email||'').split('@')[0]};
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(!/^t[A-Z]/.test(a))return;e.preventDefault();e.stopPropagation();const v=b.dataset.v;const A=lang==='ar';
  if(a==='tOpen'){DV=v;DT=null;render();scrollTo(0,0)}
  else if(a==='tBack'){DV=null;render()}
+ else if(a==='tDeal'){DV='deal';DT=null;modal.innerHTML='';render();scrollTo(0,0)}
  else if(a==='tTab'){DT=v;render()}
  else if(a==='tRetry'){TST='loading';render();tLoad(true)}
  else if(a==='tMeet'){modal.innerHTML=tMeetSheet()}

@@ -327,6 +327,10 @@ html,body{overscroll-behavior-y:none}
 .tdept .cnt{margin-top:2px;justify-content:center}
 .tp{align-items:center;text-align:center}
 .thead{justify-content:center;position:relative}.thead .tbk{position:absolute;inset-inline-start:0;top:2px}
+
+.ttabs{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))!important}
+.tdept .leg{font-size:10.5px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border-radius:99px;padding:2px 8px;margin-top:2px}
+.tlegal{margin-bottom:6px;grid-template-columns:1fr 1fr!important}.tlegal .tp:first-child{grid-column:1/-1;border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
 </style>
 </head>
 <body>
@@ -467,8 +471,9 @@ const DEPTS=[
   tabs:['events','work','exec','notes','how']},
  {id:'fin',c:'#33C27F',ar:'المحاسبة',en:'Accounting',
   team:[['فيصل فهد الفهد','Faisal Fahad AlFahad','المحاسبة والشؤون المالية','Accounting & Finance','m'],['عبدالرحمن فهد الفهد','Abdulrahman Fahad AlFahad','المدير العام','General Manager','a']],
-  tabs:['cap','work','exec','notes','how']}];
-const TABN={apps:['التطبيقات','Apps'],work:['قيد العمل','In progress'],exec:['قيد التنفيذ','In execution'],notes:['ملاحظات','Notes'],how:['آلية العمل','How we work'],events:['الفعاليات والجدولة','Events'],cap:['رأس المال','Capital']};
+  legal:[['فيصل فهد الفهد','Faisal Fahad AlFahad','مسؤول الملف القانوني — يرتّب كل البيانات، وهو المرجع لأي سؤال قانوني','Owns the legal file — receives and organises all the legal data; the go-to for any legal question'],['عبدالرحمن فهد الفهد','Abdulrahman Fahad AlFahad','التواصل مع مكتب المحاماة','Liaison with the law firm'],['راشد فهد الفهد','Rashed Fahad AlFahad','الحقوق التقنية لكل مشروع','Technical rights for each project']],
+  tabs:['cap','legal','work','exec','notes','how']}];
+const TABN={apps:['التطبيقات','Apps'],work:['قيد العمل','In progress'],exec:['قيد التنفيذ','In execution'],notes:['ملاحظات','Notes'],how:['آلية العمل','How we work'],events:['الفعاليات والجدولة','Events'],cap:['رأس المال','Capital'],legal:['القانونية','Legal']};
 let TD=null,TST='idle',TME=null,TREQ=null,DV=null,DT=null,tLoading=null;
 const TA=()=>{try{return JSON.parse(localStorage.getItem('fikkha_account')||'null')}catch(e){return null}};
 const isAdm=()=>{const a=TA();return !!a&&String(a.email||'').toLowerCase()===TFB.admin};
@@ -507,30 +512,32 @@ function deptHome(){const A=lang==='ar';
   return `<button class="tdept" data-a="tOpen" data-v="${d.id}" style="--c:${d.c}"><span class="ti">${TI[d.id]}</span><b class="dn">${A?d.ar:d.en}</b>
   <span class="pp"><span class="r">${A?'مدير القسم':'Head of department'}</span><span class="nm">${he(A?m[0]:m[1])}</span><span class="rl">${he(A?m[2]:m[3])}</span></span>
   ${s?`<span class="pp"><span class="r">${A?'مساعد مدير القسم':'Assistant head'}</span><span class="nm">${he(A?s[0]:s[1])}</span><span class="rl">${he(A?s[2]:s[3])}</span></span>`:''}
+  ${d.legal?`<span class="leg">⚖️ ${A?'القانونية':'Legal'}: ${d.legal.map(p=>he((A?p[0]:p[1]).split(' ')[0])).join(' · ')}</span>`:''}
   ${TST==='ok'&&(w||nn)?`<span class="cnt">${w?`<i>${w} ${A?'شغل':'tasks'}</i>`:''}${nn?`<i>${nn} ${A?'ملاحظة':'notes'}</i>`:''}</span>`:''}</button>`}).join('')}</div>`}
 function appsList(done){const A=lang==='ar';const L=APPS.filter(a=>appDone(a.k)===done);
  if(!L.length)return `<div class="tempty">${done?(A?'ما في تطبيقات منتهية للحين. لما يخلص تطبيق من التطوير، ينتقل هني.':'No finished apps yet. When an app is done in Development, it moves here.'):(A?'كل التطبيقات انتهت 🎉':'All apps are finished 🎉')}</div>`;
  return `${done?'':`<p class="tsub">${A?'مشروع مبدئي — كل التطبيقات نسخ تجريبية قيد التطوير.':'Early project — all apps are trial versions in development.'}</p>`}<div class="${layout==='list'?'list':'grid'} tapps">${L.map(a=>{const Lx=a[lang];return `<div class="tappw"><a class="app" data-k="${a.k}" href="${a.url}" style="--c:${a.c};--c2:${a.c2}"><img src="${ICON[a.k]}" alt=""><span class="tx"><b><span class="${a.lat===1||(a.lat==='en'&&lang==='en')?'lat':''}">${Lx[0]}</span><em>${Lx[1]}</em></b><small>${Lx[2]}</small></span><span class="go">${ARW}</span></a>${isAdm()&&TST==='ok'?`<button class="tmv" data-a="tAppMove" data-v="${a.k}">${done?(A?'رجّعه للتطوير':'Back to dev'):(A?'انتهى ← التقني':'Done → Technical')}</button>`:''}</div>`}).join('')}</div>`}
 function tList(id,k,st){const A=lang==='ar';const L=k==='notes'?listOf(id,'notes'):itemsOf(id,st);const me=(TA()||{}).uid;
- if(!L.length)return `<div class="tempty">${k==='notes'?(A?'ما في ملاحظات للحين.':'No notes yet.'):st==='event'?(A?'ما في فعاليات مجدولة.':'No events scheduled.'):(A?'ما في شي هني للحين.':'Nothing here yet.')}</div>`;
+ if(!L.length)return `<div class="tempty">${k==='notes'?(A?'ما في ملاحظات للحين.':'No notes yet.'):st==='event'?(A?'ما في فعاليات مجدولة.':'No events scheduled.'):st==='legal'?(A?'ما في بنود قانونية للحين — مثلاً: حقوق ملكية مشروع، عقد مع عميل.':'No legal items yet — e.g. a project’s IP rights, a client contract.'):(A?'ما في شي هني للحين.':'Nothing here yet.')}</div>`;
  return `<div class="tlist">${L.map(x=>`<div class="titem"><div class="tx"><b>${he(x.t)}</b><small>${x.when?fmtWhen(x.when)+' · ':''}${he(x.by||'')}${x.at?' · '+new Date(x.at).toLocaleDateString(lang==='ar'?'ar-KW':'en-GB',{day:'numeric',month:'short'}):''}</small></div>
-  ${k!=='notes'&&st!=='event'?`<button class="tmini" data-a="tMove" data-v="${id}|${x.id}|${st==='work'?'exec':st==='exec'?'done':'work'}">${st==='work'?(A?'للتنفيذ':'→ Exec'):st==='exec'?(A?'✓ تم':'✓ Done'):(A?'رجّع':'Undo')}</button>`:''}
+  ${k!=='notes'&&st!=='event'&&st!=='legal'?`<button class="tmini" data-a="tMove" data-v="${id}|${x.id}|${st==='work'?'exec':st==='exec'?'done':'work'}">${st==='work'?(A?'للتنفيذ':'→ Exec'):st==='exec'?(A?'✓ تم':'✓ Done'):(A?'رجّع':'Undo')}</button>`:''}
   ${x.uid===me||isAdm()?`<button class="tdel" data-a="tDel" data-v="${id}|${k==='notes'?'notes':'items'}|${x.id}" aria-label="${A?'حذف':'Delete'}">${TI.x}</button>`:''}</div>`).join('')}</div>`}
 function deptPage(){const A=lang==='ar';const d=dOf(DV);if(!d){DV=null;return deptHome()}if(!DT||!d.tabs.includes(DT))DT=d.tabs[0];
  let body='';
- if(TST!=='ok'&&DT!=='apps')body=tStatus();
+ if(DT==='legal')body=`<div class="tteam tlegal">${(d.legal||[]).map(p=>`<div class="tp"><span class="r">⚖️ ${A?'القانونية':'Legal'}</span><b>${he(A?p[0]:p[1])}</b><small>${he(A?p[2]:p[3])}</small></div>`).join('')}</div>${TST==='ok'?tList(d.id,'items','legal'):tStatus()}`;
+ else if(TST!=='ok'&&DT!=='apps')body=tStatus();
  else if(DT==='apps')body=(TST==='ok'?'':tStatus())+appsList(d.id==='tech');
  else if(DT==='notes')body=tList(d.id,'notes');
  else if(DT==='work'||DT==='exec'||DT==='events')body=tList(d.id,'items',DT==='events'?'event':DT);
  else if(DT==='how'){const h=dd(d.id).how||'';body=h?`<div class="thow">${he(h).replace(/\n/g,'<br>')}</div>`:`<div class="tempty">${A?'آلية العمل للحين ما انكتبت.':'The way of working isn’t written yet.'}</div>`}
  else if(DT==='cap'){const c=dd(d.id).capital;body=c&&(c.name||c.note)?`<div class="tcap"><small>${A?'المساهمة في رأس المال':'Capital contribution'}</small><b>${he(c.name||'')}</b>${c.pct?`<span class="pct">${he(c.pct)}</span>`:''}${c.note?`<p>${he(c.note).replace(/\n/g,'<br>')}</p>`:''}</div>`:`<div class="tempty">${A?'بيانات رأس المال للحين ما انضافت.':'Capital details haven’t been added yet.'}</div>`}
- const canAdd=TST==='ok'&&['notes','work','exec','events'].includes(DT),canEd=TST==='ok'&&isAdm()&&(DT==='how'||DT==='cap');
+ const canAdd=TST==='ok'&&['notes','work','exec','events','legal'].includes(DT),canEd=TST==='ok'&&isAdm()&&(DT==='how'||DT==='cap');
  return `<div class="tpage" style="--c:${d.c}">
  <div class="thead"><button class="tbk" data-a="tBack" aria-label="${A?'رجوع':'Back'}">${TI.back}</button><span class="ti">${TI[d.id]}</span><b>${A?d.ar:d.en}</b></div>
  <div class="tteam">${d.team.map(p=>`<div class="tp"><span class="r">${p[4]==='m'?(A?'مدير القسم':'Head of department'):(A?'مساعد مدير القسم':'Assistant head')}</span><b>${he(A?p[0]:p[1])}</b><small>${he(A?p[2]:p[3])}</small></div>`).join('')}</div>
  <div class="ttabs" style="--n:${d.tabs.length}">${d.tabs.map(k=>`<button class="${DT===k?'on':''}" data-a="tTab" data-v="${k}">${TABN[k][A?0:1]}</button>`).join('')}</div>
  <div class="tbody">${body}</div>
- ${canAdd?`<button class="tadd" data-a="tAdd">${TI.plus}${DT==='notes'?(A?'أضف ملاحظة':'Add a note'):DT==='events'?(A?'أضف فعالية':'Add an event'):(A?'أضف شغلة':'Add a task')}</button>`:''}
+ ${canAdd?`<button class="tadd" data-a="tAdd">${TI.plus}${DT==='notes'?(A?'أضف ملاحظة':'Add a note'):DT==='events'?(A?'أضف فعالية':'Add an event'):DT==='legal'?(A?'أضف بند قانوني':'Add a legal item'):(A?'أضف شغلة':'Add a task')}</button>`:''}
  ${canEd?`<button class="tadd ghost" data-a="tEdit">${TI.ed}${A?'تعديل':'Edit'}</button>`:''}
  </div>`}
 function tSheet(title,inner){return `<div class="bg tm-live" data-a="close"><div class="sh sets tsh"><div class="grab"></div><h3>${title}</h3>${inner}</div></div>`}

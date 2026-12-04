@@ -350,6 +350,17 @@ html,body{overscroll-behavior-y:none}
 .thowh{margin:4px 2px 0;font-size:12px;font-weight:700;color:var(--muted)}
 @media (min-width:760px){.tsecs{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:8px}}
 .tlegal{margin-bottom:6px;grid-template-columns:1fr 1fr!important}.tlegal .tp:first-child{grid-column:1/-1;border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
+
+/* الأقسام بالتلفون: المربعات تكبر على قد محتواها وتستغل المساحة اللي تحت (2026-12-04) */
+@media (max-width:759px){
+ .wrap{height:auto!important;min-height:100dvh}
+ .tdhome{flex:1 0 auto!important;min-height:auto}
+ .tdepts{flex:1 0 auto!important;min-height:auto;grid-auto-rows:minmax(min-content,1fr);gap:10px}
+ .tdept{overflow:visible;min-height:auto;padding:14px 10px;gap:8px}
+ .tdept .pp{padding-top:8px}
+ .tdept .pp .rl{-webkit-line-clamp:3}
+ .tdept .leg{padding:4px 10px;line-height:1.4}
+}
 </style>
 </head>
 <body>

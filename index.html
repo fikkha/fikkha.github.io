@@ -516,6 +516,53 @@ html,body{background:var(--bg)}
 .rcard.pod span{color:#C4302B}
 .rcard.pod[href*="apple.com"] span{color:#9933CC}
 .rcard.pod b{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.rcard.pod .pl{margin:0!important;flex:none}
+
+/* ===== إحساس موقع عالمي: شريط كامل، بطل الصفحة، أقسام بعناوين، فوتر ===== */
+:root{--bg:light-dark(#FFFFFF,#0A0F1C);--soft:light-dark(#F5F6F8,#172137)}
+.wrap.site{max-width:1200px!important;gap:0!important;padding-bottom:0!important}
+.wrap.site>*{margin-top:0}
+.nav{margin-inline:calc(50% - 50vw)!important;padding-inline:max(12px,calc(50vw - 588px))!important;background:color-mix(in srgb,var(--card) 94%,transparent)}
+@media (min-width:900px){.nav{padding-inline:max(24px,calc(50vw - 576px))!important}}
+.hero{margin-inline:calc(50% - 50vw);background:radial-gradient(120% 140% at 100% 0%,#1B2E63 0%,#0E1B3D 55%,#0A1430 100%);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M12 26V12h14' stroke='%23F5B800' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+.hin{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:30px 16px 26px}
+.hin small{display:block;color:rgba(255,255,255,.7);font-size:13px;margin-bottom:6px}
+.hin h1{margin:0;font-size:28px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.htag{margin:8px 0 0;color:rgba(255,255,255,.82);font-size:15px}.htag .gk{color:var(--gold)}
+.hstats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:22px;border-top:1px solid rgba(255,255,255,.14);padding-top:16px}
+.hst{display:flex;flex-direction:column;padding-inline:4px;border-inline-start:1px solid rgba(255,255,255,.12)}.hst:first-child{border-inline-start:0}
+.hst b{font-size:28px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;line-height:1.1}.hst span{font-size:12px;color:rgba(255,255,255,.7);margin-top:4px}
+/* محتوى الصفحة */
+.tdhome,.tpage{padding:0 0 28px}
+.hgrid{margin-top:-18px;position:relative;z-index:2}
+.tmeet,.tdeal{box-shadow:0 8px 24px rgba(14,27,61,.10)!important}
+.hsec{margin:26px 2px 10px!important;font-size:19px!important;font-weight:700!important;color:var(--ink)!important;letter-spacing:-.01em}
+.drows{box-shadow:none!important}
+/* صفحة القسم */
+.phero .hin{padding-bottom:22px}
+.pteam{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:16px;border-top:1px solid rgba(255,255,255,.14);padding-top:14px}
+.pt{display:flex;flex-direction:column;line-height:1.35}.pt span{font-size:11.5px;color:var(--gold);font-weight:600}.pt b{font-size:15.5px;color:#fff}.pt small{font-size:12px;color:rgba(255,255,255,.7)}
+.site .tpage .ttabs{position:sticky;top:var(--navh,104px);z-index:15;background:var(--card)!important;margin-inline:calc(50% - 50vw)!important;padding-inline:max(12px,calc(50vw - 580px))!important;margin-bottom:14px!important}
+.site .tpage .tbody{padding-top:2px}
+.thead{display:none!important}.tteam{display:none!important}
+/* الفوتر */
+.sfoot{margin-inline:calc(50% - 50vw);margin-top:auto;background:#0A1430;color:rgba(255,255,255,.8)}
+.sf-in{max-width:1160px;margin:0 auto;padding:30px 16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:22px 16px}
+.sf-brand{grid-column:1/-1}.sf-brand .mark{color:#fff!important;font-size:22px}.sf-brand p{margin:10px 0 0;font-size:14px;color:rgba(255,255,255,.7)}.sf-brand .gk{color:var(--gold)}
+.sf-col{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.sf-col b{color:#fff;font-size:13.5px;margin-bottom:2px}
+.sf-col button,.sf-col a{font-size:13.5px;color:rgba(255,255,255,.72);text-align:start;min-height:28px}.sf-col button:hover,.sf-col a:hover{color:var(--gold)}
+.sf-bot{max-width:1160px;margin:0 auto;padding:14px 16px calc(16px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;font-size:12.5px;color:rgba(255,255,255,.6)}
+.sf-bot button{color:#fff;font-weight:600;font-size:12.5px}
+.foot{display:none!important}
+@media (min-width:760px){
+ .hin{padding:44px 24px 36px}.hin h1{font-size:38px}.htag{font-size:17px}
+ .hstats{max-width:720px}.hst b{font-size:34px}.hst{padding-inline:18px}
+ .sf-in{grid-template-columns:2fr 1fr 1fr 1fr;padding:40px 24px 24px}.sf-brand{grid-column:auto}
+ .sf-bot{padding-inline:24px}
+ .hsec{font-size:21px!important}
+}
+:root{--navh:103px}@media (min-width:900px){:root{--navh:65px}}
+.sfoot a,.sfoot span,.sfoot button{letter-spacing:normal!important;font-family:"Readex Pro","SF Arabic","Geeza Pro",Tahoma,sans-serif!important}
 </style>
 </head>
 <body>
@@ -549,13 +596,19 @@ let lang='ar';try{lang=localStorage.getItem('fikkha_lang')||'ar'}catch(e){}
 let layout='grid',theme='dark';try{layout=localStorage.getItem('fikkha_layout')||'grid';theme=localStorage.getItem('fikkha_theme')||'dark'}catch(e){}
 const applyTheme=()=>{if(theme==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',theme)};applyTheme();
 const t=k=>T[lang][k];
+function siteFoot(){const A=lang==='ar';let em='';try{const a=JSON.parse(localStorage.getItem('fikkha_account')||'null');em=a?String(a.email||'').replace(/[<>&"]/g,''):''}catch(e){}
+ return `<footer class="sfoot"><div class="sf-in"><div class="sf-brand">${MARK}<p>${t('tag')}</p></div>
+ <div class="sf-col"><b>${A?'الأقسام':'Departments'}</b>${DEPTS.map(d=>`<button data-a="tOpen" data-v="${d.id}">${A?d.ar:d.en}</button>`).join('')}</div>
+ <div class="sf-col"><b>${A?'الشركة':'Company'}</b><button data-a="tDeal">${A?'اتفاقية الشركاء':'Partners agreement'}</button><button data-a="about">${t('about')}</button><button data-a="policies">${A?'الحقوق والسياسات':'Rights & policies'}</button></div>
+ <div class="sf-col"><b>${A?'تواصل':'Contact'}</b><a href="mailto:support@fikkha.com" dir="ltr">support@fikkha.com</a><a href="https://fikkha.com" dir="ltr">fikkha.com</a></div></div>
+ <div class="sf-bot"><span>© ${new Date().getFullYear()} FIKKHA</span>${em?`<span dir="ltr">${em}</span>`:''}<button data-a="out">${t('gOut')}</button></div></footer>`}
 function navBar(){const A=lang==='ar';const SH={dev:['المبيعات','Sales'],tech:['التقني','Tech'],pr:['العلاقات','PR'],fin:['المحاسبة','Finance']};const L=[['home',A?'الرئيسية':'Home','tBack','',A?'الرئيسية':'Home'],...DEPTS.map(d=>[d.id,A?d.ar:d.en,'tOpen',d.id,SH[d.id][A?0:1]]),['deal',A?'اتفاقية الشركاء':'Agreement','tDeal','',A?'الاتفاقية':'Agreement']];const cur=DV||'home';
  return `<header class="nav"><div class="nrow">${MARK}<nav class="nlinks nl-wide">${L.map(([k,n,a,v])=>`<button class="${cur===k?'on':''}" data-a="${a}"${v?` data-v="${v}"`:''}>${he(n)}</button>`).join('')}</nav><span class="nsp"></span><button class="nbtn" data-a="search" aria-label="${A?'بحث':'Search'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button class="nbtn" data-a="settings" aria-label="${A?'الإعدادات':'Settings'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div><nav class="nlinks nl-narrow">${L.map(([k,n,a,v,s])=>`<button class="${cur===k?'on':''}" data-a="${a}"${v?` data-v="${v}"`:''} title="${he(n)}">${he(s)}</button>`).join('')}</nav></header>`}
 function home(){document.documentElement.lang=lang;document.documentElement.dir=t('dir');
  return `<div class="wrap site">
  ${navBar()}
  ${DV?deptPage():`<div class="tdhome">${deptHome()}${isAdm()&&TREQ&&Object.keys(TREQ).length?`<button class="treq" data-a="tTeam">${TI.team}${lang==='ar'?'طلبات انضمام للفريق':'Team join requests'} (${Object.keys(TREQ).length})</button>`:''}</div>`}
- <div class="foot"><span>© ${new Date().getFullYear()} FIKKHA</span>${(()=>{try{const a=JSON.parse(localStorage.getItem('fikkha_account')||'null');return a?`<span class="em" dir="ltr">${a.email.replace(/[<>&"]/g,'')}</span>`:''}catch(e){return ''}})()}·<button data-a="about">${t('about')}</button>·<button data-a="out">${t('gOut')}</button></div>
+ ${siteFoot()}
  </div>`}
 /* ===== QR (byte mode, ECC M, v1–10) — مولّد داخلي بدون إنترنت ===== */
 const QR=(()=>{const ECC=[-1,10,16,26,18,24,16,18,22,22,26],NB=[-1,1,1,1,2,2,4,4,4,5,5];
@@ -767,8 +820,8 @@ function dealPage(){const A=lang==='ar';const c=dealOf();if(!c){DV=null;return d
  const L=F==='all'?all:F==='open'?all.filter(s=>s.k==='open'):all.filter(s=>(s.d||[]).includes(F)||(s.d||[]).includes('all'));
  const chips=[['all',A?'الكل':'All'],['open',A?'قيد الحسم':'Open'],...DEPTS.map(d=>[d.id,A?d.ar:d.en])];
  return `<div class="tpage">
- <div class="thead"><button class="tbk" data-a="tBack" aria-label="${A?'رجوع':'Back'}">${TI.back}</button><span class="ti" style="color:var(--gold);background:color-mix(in srgb,var(--gold) 20%,transparent)">${TI.deal}</span><b>${A?'اتفاقية الشركاء':'Partners agreement'}</b></div>
- ${c.warn?`<div class="tdwarn">${he(c.warn)}${A?'':' (The agreement text is in Arabic.)'}</div>`:''}
+ <section class="hero phero"><div class="hin"><small>${he(c.ver||'')}${c.date?' · '+he(c.date):''}</small><h1>${A?'اتفاقية الشركاء':'Partners agreement'}</h1>${c.warn?`<p class="htag">${he(c.warn)}</p>`:''}</div></section>
+
  <input id="tQ" class="tsrch" type="search" dir="auto" placeholder="${A?'ابحث في الاتفاقية… (مثلاً: رأس المال، التارغت)':'Search the agreement…'}">
  <div class="tdf">${chips.map(([k,n])=>`<button class="${F===k?'on':''}" data-a="tDF" data-v="${k}">${he(n)}</button>`).join('')}</div>
  <div class="tbody">${secsHtml(L,false)}<div class="tempty" id="tQn" hidden>${A?'ما لقينا شي بهالكلمة.':'Nothing matches.'}</div></div></div>`}
@@ -778,8 +831,8 @@ function hubTop(){const A=lang==='ar';const now=new Date();const a=TA()||{};
  const hi=now.getHours()<12?(A?'صباح الخير':'Good morning'):(A?'مساء الخير':'Good evening');
  const date=now.toLocaleDateString(A?'ar-KW':'en-GB',{weekday:'long',day:'numeric',month:'long'});
  let k='';if(TST==='ok'){let tasks=0,opp=0,notes=0;DEPTS.forEach(d=>{tasks+=itemsOf(d.id,'work').length+itemsOf(d.id,'exec').length;opp+=itemsOf(d.id,'opp').filter(x=>(x.ph||0)<7).length;notes+=listOf(d.id,'notes').length});const c=dealOf();const op=c?c.secs.filter(s=>s.k==='open').length:0;
-  k=`<div class="kpis">${[[tasks,A?'مهام مفتوحة':'Open tasks'],[opp,A?'فرص نشطة':'Active leads'],[notes,A?'ملاحظات':'Notes'],[op,A?'قيد الحسم':'Open points']].map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('')}</div>`}
- return `<div class="hgreet"><small>${he(date)}</small><b>${he(hi)}${nm?'، '+he(nm):''}</b></div>${k}`}
+  k=`<div class="hstats">${[[tasks,A?'مهام مفتوحة':'Open tasks'],[opp,A?'فرص نشطة':'Active leads'],[notes,A?'ملاحظات':'Notes'],[op,A?'قيد الحسم':'Open points']].map(([v,l])=>`<div class="hst"><b>${v}</b><span>${l}</span></div>`).join('')}</div>`}
+ return `<section class="hero"><div class="hin"><small>${he(date)}</small><h1>${he(hi)}${nm?'، '+he(nm):''}</h1><p class="htag">${t('tag')}</p>${k}</div></section>`}
 function deptHome(){const A=lang==='ar';
  return `${hubTop()}<div class="hgrid">${meetBar()}${dealBar()}</div>${tStatus()}<div class="hcols"><div class="hcol">${actFeed()}</div><div class="hcol">${evList()}${quickLinks()}</div></div>`}
 /* آخر نشاط بالشركة: كل جديد من الأقسام والقرارات بمكان واحد */
@@ -825,8 +878,7 @@ function deptPage(){const A=lang==='ar';if(DV==='deal')return dealPage();const d
  else if(DT==='cap'){const c=dd(d.id).capital;body=c&&(c.name||c.note)?`<div class="tcap"><small>${A?'المساهمة في رأس المال':'Capital contribution'}</small><b>${he(c.name||'')}</b>${c.pct?`<span class="pct">${he(c.pct)}</span>`:''}${c.note?`<p>${he(c.note).replace(/\n/g,'<br>')}</p>`:''}</div>`:`<div class="tempty">${A?'بيانات رأس المال للحين ما انضافت.':'Capital details haven’t been added yet.'}</div>`}
  const canAdd=TST==='ok'&&['notes','work','exec','events','legal','opp','mprod'].includes(DT),canEd=TST==='ok'&&isAdm()&&(DT==='how'||DT==='cap');
  return `<div class="tpage" style="--c:${d.c}">
- <div class="thead"><button class="tbk" data-a="tBack" aria-label="${A?'رجوع':'Back'}">${TI.back}</button><span class="ti">${TI[d.id]}</span><b>${A?d.ar:d.en}</b></div>
- <div class="tteam">${d.team.map(p=>`<div class="tp"><span class="r">${p[4]==='m'?(A?'مدير القسم':'Head of department'):(A?'مساعد مدير القسم':'Assistant head')}</span><b>${he(A?p[0]:p[1])}</b><small>${he(A?p[2]:p[3])}</small></div>`).join('')}</div>
+ <section class="hero phero"><div class="hin"><small>${A?'قسم':'Department'}</small><h1>${A?d.ar:d.en}</h1><div class="pteam">${d.team.map(p=>`<div class="pt"><span>${p[4]==='m'?(A?'مدير القسم':'Head of department'):(A?'مساعد مدير القسم':'Assistant head')}</span><b>${he(A?p[0]:p[1])}</b><small>${he(A?p[2]:p[3])}</small></div>`).join('')}</div></div></section>
  <div class="ttabs" style="--n:${d.tabs.length}">${d.tabs.map(k=>`<button class="${DT===k?'on':''}" data-a="tTab" data-v="${k}">${TABN[k][A?0:1]}</button>`).join('')}</div>
  <div class="tbody">${body}</div>
  ${canAdd?`<button class="tadd" data-a="tAdd">${TI.plus}${DT==='notes'?(A?'أضف ملاحظة':'Add a note'):DT==='events'?(A?'أضف فعالية':'Add an event'):DT==='legal'?(A?'أضف بند قانوني':'Add a legal item'):DT==='opp'?(A?'أضف فرصة':'Add an opportunity'):DT==='mprod'?(A?'أضف منتج الشهر':'Add this month’s product'):(A?'أضف شغلة':'Add a task')}</button>`:''}

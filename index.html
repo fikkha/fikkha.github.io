@@ -563,6 +563,14 @@ html,body{background:var(--bg)}
 }
 :root{--navh:103px}@media (min-width:900px){:root{--navh:65px}}
 .sfoot a,.sfoot span,.sfoot button{letter-spacing:normal!important;font-family:"Readex Pro","SF Arabic","Geeza Pro",Tahoma,sans-serif!important}
+
+/* ترتيب الموقع ثابت بكل المقاسات (يلغي قواعد التطبيق القديمة بين 760 و900) */
+.wrap.site{display:flex!important;flex-direction:column!important;height:auto!important;min-height:100dvh!important;grid-template-columns:none!important}
+.site .tdhome{display:flex!important;flex-direction:column!important;gap:0!important;grid-template-columns:none!important}
+.site .tdhome>*{grid-column:auto!important}
+@media (min-width:700px){.site .hgrid{display:grid!important;grid-template-columns:1fr 1fr;gap:12px}}
+@media (min-width:760px) and (max-width:899px){.hcols{display:grid!important;grid-template-columns:1.4fr 1fr;align-items:start;gap:16px}.wrap.site{padding-inline:20px!important}}
+.tdf{flex-wrap:wrap!important;overflow:visible!important}
 </style>
 </head>
 <body>

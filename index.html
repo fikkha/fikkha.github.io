@@ -361,6 +361,121 @@ html,body{overscroll-behavior-y:none}
  .tdept .pp .rl{-webkit-line-clamp:3}
  .tdept .leg{padding:4px 10px;line-height:1.4}
 }
+
+/* ===== الهوية المؤسسية 2026-12-11: ألوان هادئة، بطاقات بيضاء، ولون الشركة للتمييز فقط ===== */
+:root{--bg:light-dark(#F4F5F7,#0A0F1C);--card:light-dark(#FFFFFF,#111A2C);--ink:light-dark(#0B1220,#EEF1F6);--muted:light-dark(#667085,#98A2B3);--line:light-dark(#E4E7EC,#20293D);--soft:light-dark(#EEF0F3,#172137);--acc:light-dark(#0E1B3D,#F5B800);--acc-ink:light-dark(#FFFFFF,#0E1B3D);--sh:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.05)}
+html,body{background:var(--bg)}
+/* الشريط العلوي */
+.wrap>.top{flex:none!important;min-height:0;height:60px;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;gap:8px;padding:0 12px!important;border-radius:16px;background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line);box-shadow:var(--sh);text-align:start}
+.wrap>.top::before,.wrap>.top::after{display:none!important}
+.wrap>.top .mark{color:var(--ink)!important;font-size:22px!important;letter-spacing:.12em}
+.wrap>.top p.slog{display:none}
+.wrap>.top .gear{position:static!important;width:40px!important;height:40px!important;border-radius:12px;background:var(--soft)!important;border:1px solid var(--line)!important;color:var(--ink)!important}
+.wrap>.top .gear svg{width:19px;height:19px}
+.wrap>.top .gear.srch{margin-inline-start:auto;order:2}.wrap>.top .gear:not(.srch){order:3}
+/* التحية والأرقام */
+.hgreet{flex:none;display:flex;flex-direction:column;line-height:1.25;padding:4px 2px 0}
+.hgreet small{font-size:12.5px;color:var(--muted)}.hgreet b{font-size:21px;font-weight:700;letter-spacing:-.01em}
+.kpis{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 8px;box-shadow:var(--sh);display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
+.kpi b{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}.kpi span{font-size:11px;color:var(--muted);margin-top:2px}
+.hsec{flex:none;margin:4px 2px -2px;font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+/* الاجتماع والاتفاقية */
+.tmeet,.tdeal{background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:var(--sh);border-radius:14px!important}
+.tmeet .ti,.tdeal .ti{background:var(--acc)!important;color:var(--acc-ink)!important}
+.tdeal .tn{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+/* الأقسام */
+.tdept{background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:var(--sh);border-radius:16px!important}
+.tdept .ti{background:color-mix(in srgb,var(--c) 14%,transparent)!important}
+.tdept .dn{color:var(--ink)}
+.tdept .pp{border-top-color:var(--line)!important}
+.tdept .pp .r{color:var(--muted)!important;font-weight:600}
+.tdept .leg{background:var(--soft)!important;color:var(--ink)!important;border:1px solid var(--line)}
+.tdept .cnt i{background:var(--soft)!important;border:1px solid var(--line)}
+/* داخل القسم */
+.tp,.titem,.thow,.tcap,.tsec,.tempty,.tnote{background:var(--card);border-color:var(--line);box-shadow:var(--sh)}
+.tp .r{color:var(--muted)!important}
+.ttabs{background:var(--soft)!important;border:1px solid var(--line)}
+.ttabs button.on{background:var(--card)!important;color:var(--ink)!important;box-shadow:var(--sh)}
+.tadd{background:var(--acc)!important;color:var(--acc-ink)!important;border-radius:12px!important}
+.tadd.ghost{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)}
+.tmini{background:var(--soft)!important;border:1px solid var(--line)}
+.tdf button.on{background:var(--acc)!important;border-color:var(--acc)!important;color:var(--acc-ink)!important}
+.tsec.isopen{border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
+.thead .ti{background:var(--soft)!important}
+/* صفحة البداية */
+.gland{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin:auto 0;width:100%}
+.gland .gsym{margin-bottom:14px;transform:scale(1.5)}
+.gland .mark{font-size:38px!important;margin-top:10px}
+.gland .gtag{font-size:17px!important}
+.gland .gtag{margin:12px 0 18px;font-size:16px;line-height:1.6;color:rgba(255,255,255,.9);max-width:22em}
+.gland .gtag .gk{color:var(--gold)}
+.gland .genter{width:100%;max-width:320px}
+.gland-s{margin:10px 0 0;font-size:12.5px;color:rgba(255,255,255,.6)}
+@media (min-width:760px){
+ .wrap{max-width:1120px!important}
+ .hgreet b{font-size:26px}
+ .kpi{padding:14px 16px}.kpi b{font-size:28px}.kpi span{font-size:12.5px}
+ .tdhome{display:grid!important;grid-template-columns:1fr 1fr;gap:12px!important}
+ .tdhome>.hgreet,.tdhome>.kpis,.tdhome>.hsec,.tdhome>.tdepts,.tdhome>.tnote,.tdhome>.treq{grid-column:1/-1}
+ .tdept{min-height:200px!important}
+}
+
+/* ===== شريط التنقل (موقع، مو تطبيق) ===== */
+.wrap.site{height:auto!important;min-height:100dvh;padding-top:0!important;gap:10px}
+.nav{position:sticky;top:0;z-index:20;margin:0 -12px;padding:calc(6px + env(safe-area-inset-top)) 12px 0;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.nrow{display:flex;align-items:center;gap:10px;height:52px}
+.nav .mark{color:var(--ink)!important;font-size:20px;letter-spacing:.12em}
+.nsp{flex:1}
+.nbtn{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--ink)}.nbtn:hover{background:var(--soft)}.nbtn svg{width:20px;height:20px}
+.nlinks{display:flex;gap:2px}
+.nlinks button{position:relative;flex:none;height:44px;padding:0 12px;font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap}
+.nlinks button:hover{color:var(--ink)}
+.nlinks button.on{color:var(--ink)}
+.nlinks button.on::after{content:"";position:absolute;inset-inline:10px;bottom:0;height:2.5px;border-radius:2px 2px 0 0;background:var(--acc)}
+.nl-wide{display:none}
+.nl-narrow{overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 6px}.nl-narrow::-webkit-scrollbar{display:none}
+/* صفحة القسم: الشريط يغني عن زر الرجوع */
+.thead .tbk{display:none}
+.thead{justify-content:flex-start!important;padding-top:4px}.thead b{font-size:22px}
+/* النظرة العامة */
+.hgrid{display:flex;flex-direction:column;gap:8px}
+.drows{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);overflow:hidden}
+.drow{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:64px;text-align:start;border-bottom:1px solid var(--line)}.drow:last-child{border-bottom:0}
+.drow:hover{background:var(--soft)}
+.drow .ti{width:38px;height:38px;flex:none;border-radius:10px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);display:flex;align-items:center;justify-content:center}.drow .ti svg{width:20px;height:20px}
+.drow .dx{flex:1;display:flex;flex-direction:column;line-height:1.35}.drow .dx b{font-size:15.5px}.drow .dx small{font-size:12.5px;color:var(--muted)}
+.drow .dc{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}.drow .dc:empty{display:none}.drow .dc i{font-style:normal;font-size:11px;font-weight:600;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:1px 8px;white-space:nowrap}
+.drow .dgo{flex:none;color:var(--muted)}.drow .dgo svg{width:18px;height:18px}[dir=ltr] .drow .dgo svg{transform:scaleX(-1)}
+.foot{padding:14px 0 10px;border-top:1px solid var(--line);margin-top:8px}
+@media (min-width:900px){
+ .nl-wide{display:flex;margin-inline-start:18px}.nl-narrow{display:none}
+ .nav{margin:0 -24px;padding-inline:24px}
+ .nrow{height:64px}
+ .hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ .tdhome{display:flex!important;flex-direction:column}
+}
+@media (min-width:760px){.wrap.site{padding-inline:24px!important}}
+
+/* لون موحد للشركة من الشعار: كحلي للنص، ذهبي للتمييز */
+:root{--brand:light-dark(#B07D00,#F5B800)}
+.nlinks button.on::after{background:var(--gold)!important}
+.tmeet .ti,.tdeal .ti,.tadd,.tdf button.on{background:var(--navy)!important;color:#fff!important}
+:root[data-theme=dark] .tmeet .ti,:root[data-theme=dark] .tdeal .ti,:root[data-theme=dark] .tadd,:root[data-theme=dark] .tdf button.on{background:var(--gold)!important;color:var(--navy)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tmeet .ti,:root:not([data-theme=light]) .tdeal .ti,:root:not([data-theme=light]) .tadd,:root:not([data-theme=light]) .tdf button.on{background:var(--gold)!important;color:var(--navy)!important}}
+.tph{background:color-mix(in srgb,var(--gold) 30%,transparent)!important;color:var(--ink)!important}
+
+/* تبويبات القسم بشكل موقع: خط تحت التبويب المختار */
+.site .ttabs{display:flex!important;gap:0;overflow-x:auto;scrollbar-width:none;background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:0!important;margin:0 -12px;padding-inline:6px!important}
+.site .ttabs::-webkit-scrollbar{display:none}
+.site .ttabs button{flex:none;position:relative;min-height:44px;padding:0 12px;border-radius:0!important;background:none!important;box-shadow:none!important;font-size:14px;color:var(--muted)}
+.site .ttabs button.on{color:var(--ink)!important;font-weight:700}
+.site .ttabs button.on::after{content:"";position:absolute;inset-inline:10px;bottom:0;height:2.5px;border-radius:2px 2px 0 0;background:var(--gold)}
+.site .tpage,.site .tbody{flex:none!important;overflow:visible!important}
+.site .tdhome{flex:none!important}
+.foot .em{letter-spacing:normal!important;font-family:inherit!important}
+@media (min-width:760px){.site .ttabs{margin:0;padding-inline:0!important}}
+.site>.foot{margin-top:auto!important}
 </style>
 </head>
 <body>
@@ -394,9 +509,11 @@ let lang='ar';try{lang=localStorage.getItem('fikkha_lang')||'ar'}catch(e){}
 let layout='grid',theme='dark';try{layout=localStorage.getItem('fikkha_layout')||'grid';theme=localStorage.getItem('fikkha_theme')||'dark'}catch(e){}
 const applyTheme=()=>{if(theme==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',theme)};applyTheme();
 const t=k=>T[lang][k];
+function navBar(){const A=lang==='ar';const L=[['home',A?'الرئيسية':'Home','tBack',''],...DEPTS.map(d=>[d.id,A?d.ar:d.en,'tOpen',d.id]),['deal',A?'اتفاقية الشركاء':'Agreement','tDeal','']];const cur=DV||'home';
+ return `<header class="nav"><div class="nrow">${MARK}<nav class="nlinks nl-wide">${L.map(([k,n,a,v])=>`<button class="${cur===k?'on':''}" data-a="${a}"${v?` data-v="${v}"`:''}>${he(n)}</button>`).join('')}</nav><span class="nsp"></span><button class="nbtn" data-a="search" aria-label="${A?'بحث':'Search'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button class="nbtn" data-a="settings" aria-label="${A?'الإعدادات':'Settings'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div><nav class="nlinks nl-narrow">${L.map(([k,n,a,v])=>`<button class="${cur===k?'on':''}" data-a="${a}"${v?` data-v="${v}"`:''}>${he(n)}</button>`).join('')}</nav></header>`}
 function home(){document.documentElement.lang=lang;document.documentElement.dir=t('dir');
- return `<div class="wrap">
- ${DV?'':`<header class="top"><button class="gear" data-a="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="gear srch" data-a="search" aria-label="${lang==='ar'?'بحث':'Search'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>${MARK}<p class="slog">${t('tag')}</p></header>`}
+ return `<div class="wrap site">
+ ${navBar()}
  ${DV?deptPage():`<div class="tdhome">${deptHome()}${isAdm()&&TREQ&&Object.keys(TREQ).length?`<button class="treq" data-a="tTeam">${TI.team}${lang==='ar'?'طلبات انضمام للفريق':'Team join requests'} (${Object.keys(TREQ).length})</button>`:''}</div>`}
  <div class="foot"><span>© ${new Date().getFullYear()} FIKKHA</span>${(()=>{try{const a=JSON.parse(localStorage.getItem('fikkha_account')||'null');return a?`<span class="em" dir="ltr">${a.email.replace(/[<>&"]/g,'')}</span>`:''}catch(e){return ''}})()}·<button data-a="about">${t('about')}</button>·<button data-a="out">${t('gOut')}</button></div>
  </div>`}
@@ -491,16 +608,16 @@ const TI={
  team:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg>'};
 /* الأقسام حسب ورقة الشراكة (١ ديسمبر ٢٠٢٦) — الأسماء والمسميات فقط */
 const DEPTS=[
- {id:'dev',c:'#F5B800',ar:'المبيعات والتطوير',en:'Sales & Development',
+ {id:'dev',c:'var(--brand)',ar:'المبيعات والتطوير',en:'Sales & Development',
   team:[['عبدالرحمن فهد الفهد','Abdulrahman Fahad AlFahad','المدير العام ومدير المبيعات والتطوير','General Manager · Head of Sales & Development','m'],['فيصل فهد الفهد','Faisal Fahad AlFahad','مساندة المبيعات والتطوير','Sales & Development support','a']],
   tabs:['apps','opp','work','exec','notes','how']},
- {id:'tech',c:'#4FA3FF',ar:'القسم التقني',en:'Technical',
+ {id:'tech',c:'var(--brand)',ar:'القسم التقني',en:'Technical',
   team:[['راشد فهد الفهد','Rashed Fahad AlFahad','مدير القسم التقني','Head of Technical','m'],['فيّ فهد الفهد','Fay Fahad AlFahad','المساندة التقنية عند التكليف','Technical support when assigned','a']],
   tabs:['apps','mprod','work','exec','notes','how']},
- {id:'pr',c:'#E8628C',ar:'العلاقات العامة والتواصل',en:'Public Relations & Communications',
+ {id:'pr',c:'var(--brand)',ar:'العلاقات العامة والتواصل',en:'Public Relations & Communications',
   team:[['فيّ فهد الفهد','Fay Fahad AlFahad','مديرة العلاقات العامة والتواصل','Head of PR & Communications','m'],['عبدالرحمن فهد الفهد','Abdulrahman Fahad AlFahad','مساعد العلاقات العامة والتواصل','PR & Communications assistant','a']],
   tabs:['events','work','exec','notes','how']},
- {id:'fin',c:'#33C27F',ar:'المحاسبة',en:'Accounting',
+ {id:'fin',c:'var(--brand)',ar:'المحاسبة',en:'Accounting',
   team:[['فيصل فهد الفهد','Faisal Fahad AlFahad','المحاسبة والشؤون المالية','Accounting & Finance','m'],['عبدالرحمن فهد الفهد','Abdulrahman Fahad AlFahad','المدير العام','General Manager','a']],
   legal:[['فيصل فهد الفهد','Faisal Fahad AlFahad','مسؤول الملف القانوني — يرتّب كل البيانات، وهو المرجع لأي سؤال قانوني','Owns the legal file — receives and organises all the legal data; the go-to for any legal question'],['عبدالرحمن فهد الفهد','Abdulrahman Fahad AlFahad','التواصل مع مكتب المحاماة','Liaison with the law firm'],['راشد فهد الفهد','Rashed Fahad AlFahad','الحقوق التقنية لكل مشروع','Technical rights for each project']],
   tabs:['cap','legal','work','exec','notes','how']}];
@@ -557,13 +674,17 @@ function dealPage(){const A=lang==='ar';const c=dealOf();if(!c){DV=null;return d
  <div class="tdf">${chips.map(([k,n])=>`<button class="${F===k?'on':''}" data-a="tDF" data-v="${k}">${he(n)}</button>`).join('')}</div>
  <div class="tbody">${secsHtml(L,false)}<div class="tempty" id="tQn" hidden>${A?'ما لقينا شي بهالكلمة.':'Nothing matches.'}</div></div></div>`}
 document.addEventListener('input',e=>{if(e.target.id!=='tQ')return;const q=nz(e.target.value);let n=0;document.querySelectorAll('.tpage .tsec').forEach(x=>{const ok=!q||nz(x.textContent).includes(q);x.hidden=!ok;if(ok)n++;if(q&&ok)x.open=true});const m=document.getElementById('tQn');if(m)m.hidden=n>0});
+function hubTop(){const A=lang==='ar';const now=new Date();const a=TA()||{};
+ const nm=isAdm()?(A?'عبدالرحمن':'Abdulrahman'):String(a.email||'').split('@')[0];
+ const hi=now.getHours()<12?(A?'صباح الخير':'Good morning'):(A?'مساء الخير':'Good evening');
+ const date=now.toLocaleDateString(A?'ar-KW':'en-GB',{weekday:'long',day:'numeric',month:'long'});
+ let k='';if(TST==='ok'){let tasks=0,opp=0,notes=0;DEPTS.forEach(d=>{tasks+=itemsOf(d.id,'work').length+itemsOf(d.id,'exec').length;opp+=itemsOf(d.id,'opp').filter(x=>(x.ph||0)<7).length;notes+=listOf(d.id,'notes').length});const c=dealOf();const op=c?c.secs.filter(s=>s.k==='open').length:0;
+  k=`<div class="kpis">${[[tasks,A?'مهام مفتوحة':'Open tasks'],[opp,A?'فرص نشطة':'Active leads'],[notes,A?'ملاحظات':'Notes'],[op,A?'قيد الحسم':'Open points']].map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('')}</div>`}
+ return `<div class="hgreet"><small>${he(date)}</small><b>${he(hi)}${nm?'، '+he(nm):''}</b></div>${k}`}
 function deptHome(){const A=lang==='ar';
- return `${meetBar()}${dealBar()}${tStatus()}<div class="tdepts">${DEPTS.map(d=>{const m=d.team.find(x=>x[4]==='m'),s=d.team.find(x=>x[4]!=='m');const w=itemsOf(d.id,'work').length+itemsOf(d.id,'exec').length,nn=listOf(d.id,'notes').length;
-  return `<button class="tdept" data-a="tOpen" data-v="${d.id}" style="--c:${d.c}"><span class="ti">${TI[d.id]}</span><b class="dn">${A?d.ar:d.en}</b>
-  <span class="pp"><span class="r">${A?'مدير القسم':'Head of department'}</span><span class="nm">${he(A?m[0]:m[1])}</span><span class="rl">${he(A?m[2]:m[3])}</span></span>
-  ${s?`<span class="pp"><span class="r">${A?'مساعد مدير القسم':'Assistant head'}</span><span class="nm">${he(A?s[0]:s[1])}</span><span class="rl">${he(A?s[2]:s[3])}</span></span>`:''}
-  ${d.legal?`<span class="leg">⚖️ ${A?'القانونية':'Legal'}: ${d.legal.map(p=>he((A?p[0]:p[1]).split(' ')[0])).join(' · ')}</span>`:''}
-  ${TST==='ok'&&(w||nn)?`<span class="cnt">${w?`<i>${w} ${A?'شغل':'tasks'}</i>`:''}${nn?`<i>${nn} ${A?'ملاحظة':'notes'}</i>`:''}</span>`:''}</button>`}).join('')}</div>`}
+ return `${hubTop()}<div class="hgrid">${meetBar()}${dealBar()}</div>${tStatus()}<p class="hsec">${A?'الأقسام':'Departments'}</p><div class="drows">${DEPTS.map(d=>{const m=d.team.find(x=>x[4]==='m'),s=d.team.find(x=>x[4]!=='m');const w=itemsOf(d.id,'work').length+itemsOf(d.id,'exec').length,nn=listOf(d.id,'notes').length,op=itemsOf(d.id,'opp').filter(x=>(x.ph||0)<7).length;
+  return `<button class="drow" data-a="tOpen" data-v="${d.id}" style="--c:${d.c}"><span class="ti">${TI[d.id]}</span><span class="dx"><b>${A?d.ar:d.en}</b><small>${he(A?m[0]:m[1])}${s?` · ${A?'المساعد':'Assistant'}: ${he((A?s[0]:s[1]).split(' ')[0])}`:''}</small>${TST==='ok'?`<span class="dc">${w?`<i>${w} ${A?'مهام':'tasks'}</i>`:''}${op?`<i>${op} ${A?'فرص':'leads'}</i>`:''}${nn?`<i>${nn} ${A?'ملاحظات':'notes'}</i>`:''}</span>`:''}</span><span class="dgo">${TI.back}</span></button>`}).join('')}</div>`}
+
 function appsList(done){const A=lang==='ar';const L=APPS.filter(a=>appDone(a.k)===done);
  if(!L.length)return `<div class="tempty">${done?(A?'ما في تطبيقات منتهية للحين. لما يخلص تطبيق من التطوير، ينتقل هني.':'No finished apps yet. When an app is done in Development, it moves here.'):(A?'كل التطبيقات انتهت 🎉':'All apps are finished 🎉')}</div>`;
  return `${done?'':`<p class="tsub">${A?'مشروع مبدئي — كل التطبيقات نسخ تجريبية قيد التطوير.':'Early project — all apps are trial versions in development.'}</p>`}<div class="${layout==='list'?'list':'grid'} tapps">${L.map(a=>{const Lx=a[lang];return `<div class="tappw"><a class="app" data-k="${a.k}" href="${a.url}" style="--c:${a.c};--c2:${a.c2}"><img src="${ICON[a.k]}" alt=""><span class="tx"><b><span class="${a.lat===1||(a.lat==='en'&&lang==='en')?'lat':''}">${Lx[0]}</span><em>${Lx[1]}</em></b><small>${Lx[2]}</small></span><span class="go">${ARW}</span></a>${isAdm()&&TST==='ok'?`<button class="tmv" data-a="tAppMove" data-v="${a.k}">${done?(A?'رجّعه للتطوير':'Back to dev'):(A?'انتهى ← التقني':'Done → Technical')}</button>`:''}</div>`}).join('')}</div>`}
@@ -720,14 +841,15 @@ const EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 const sha=async v=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('fikkha|'+v));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}};
 const codeOk=()=>ls(OK)===PH,acct=()=>{try{return JSON.parse(ls(AC)||'null')}catch(e){return null}};
-let gate=null,gStep='code',gEmail='';
+let gate=null,gStep='land',gEmail='';
 const esc=v=>String(v||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pwBox=(id,ac)=>`<span class="in"><input id="${id}" class="pw" type="password" autocomplete="${ac}" placeholder="••••••"><button type="button" class="eye" data-g="eye" data-for="${id}">${EYE}</button></span>`;
 function gateHTML(err,ok){document.documentElement.lang=lang;document.documentElement.dir=t('dir');
  if(gStep==='rp'){const A=lang==='ar';return `<button class="pill lng" data-g="lang">${t('lang')}</button><span class="gsym">${SYM}</span>${MARK}<h1>${A?'كلمة مرور جديدة':'New password'}</h1><p class="sub" dir="ltr">${esc(gEmail)}</p><form id="gf" data-k="rp" novalidate autocomplete="on"><input type="email" autocomplete="username" value="${esc(gEmail)}" hidden><label>${A?'كلمة المرور الجديدة (٦ أحرف أو أكثر)':'New password (6+ characters)'}${pwBox('gp','new-password')}</label><label>${A?'أعد كتابتها':'Type it again'}${pwBox('gp2','new-password')}</label><p class="err${ok?' okm':''}">${err||''}</p><button class="go" type="submit">${A?'احفظ كلمة المرور':'Save password'}</button></form><div class="glinks"><button data-g="in">${A?'رجوع لتسجيل الدخول':'Back to sign in'}</button></div>`}
+ if(gStep==='land'){const A=lang==='ar';return `<button class="pill lng" data-g="lang">${t('lang')}</button><div class="gland"><span class="gsym">${SYM}</span>${MARK}<p class="gtag">${t('tag')}</p><button class="go genter" data-g="enter">${A?'دخول':'Sign in'}</button><p class="gland-s">${A?'مساحة داخلية لفريق فكّها':'Internal space for the FIKKHA team'}</p></div><p class="gfoot">${t('gHelp')} <a href="mailto:support@fikkha.com" dir="ltr">support@fikkha.com</a></p>`}
  const n=gStep==='code'?1:2,head=`<button class="pill lng" data-g="lang">${t('lang')}</button><span class="gsym">${SYM}</span>${MARK}<div class="dots"><i class="${n===1?'on':'ok'}"></i><i class="${n===2?'on':''}"></i></div>`;
  let body;
- if(gStep==='code')body=`<h1>${t('gT')}</h1><p class="sub">${t('gS')}</p><form id="gf" data-k="code" novalidate autocomplete="off"><label>${t('gC')}${pwBox('gc','off')}</label><p class="err">${err||''}</p><button class="go" type="submit">${t('gCgo')}</button></form>`;
+ if(gStep==='code')body=`<h1>${t('gT')}</h1><p class="sub">${t('gS')}</p><form id="gf" data-k="code" novalidate autocomplete="off"><label>${t('gC')}${pwBox('gc','off')}</label><p class="err">${err||''}</p><button class="go" type="submit">${t('gCgo')}</button></form><div class="glinks"><button data-g="back">${lang==='ar'?'رجوع':'Back'}</button></div>`;
  else{const up=gStep==='up';body=`<h1>${up?t('gT3'):t('gT2')}</h1><p class="sub">${t('gS2')}</p><form id="gf" data-k="${up?'up':'in'}" novalidate autocomplete="on"><label>${t('gE')}<span class="in"><input id="ge" type="email" inputmode="email" autocomplete="username" placeholder="name@email.com" value="${esc(gEmail)}"></span></label><label>${t('gP')}${pwBox('gp',up?'new-password':'current-password')}</label><p class="err${ok?' okm':''}">${err||''}</p><button class="go" type="submit">${up?t('gUp'):t('gGo')}</button></form><div class="glinks">${up?`<button data-g="in">${t('gToIn')}</button>`:`<button data-g="up">${t('gToUp')}</button><button data-g="reset">${t('gForgot')}</button>`}</div>`}
  return head+body+`<p class="gfoot">${t('gHelp')} <a href="mailto:support@fikkha.com" dir="ltr">support@fikkha.com</a></p><p class="note">${t('gNote')}</p>`}
 function showGate(err,ok){root.innerHTML='';modal.innerHTML='';if(!gate){gate=document.createElement('div');gate.className='gate';document.body.appendChild(gate)}gate.innerHTML=gateHTML(err,ok)}
@@ -738,6 +860,8 @@ async function idt(ep,body){let r,j;try{r=await fetch('https://identitytoolkit.g
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-g]');if(!b||!gate)return;e.preventDefault();const g=b.dataset.g;const ge=document.getElementById('ge');if(ge)gEmail=ge.value.trim();
  if(g==='lang'){lang=lang==='ar'?'en':'ar';ls('fikkha_lang',lang);showGate()}
  else if(g==='eye'){const i=document.getElementById(b.dataset.for);i.type=i.type==='password'?'text':'password'}
+ else if(g==='enter'){gStep=codeOk()?'in':'code';showGate()}
+ else if(g==='back'){gStep='land';showGate()}
  else if(g==='up'||g==='in'){gStep=g;showGate()}
  else if(g==='reset'){if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(gEmail))return bad(t('gMail'));try{await idt('sendOobCode',{requestType:'PASSWORD_RESET',email:gEmail});showGate(t('gSent'),1)}catch(x){bad(x.message)}}});
 document.addEventListener('submit',async e=>{const f=e.target;if(!f||f.id!=='gf')return;e.preventDefault();const k=f.dataset.k;
@@ -748,11 +872,11 @@ document.addEventListener('submit',async e=>{const f=e.target;if(!f||f.id!=='gf'
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return bad(t('gMail'));if(pw.length<6)return bad(k==='up'?t('gShort'):t('gBad'));
  const btn=f.querySelector('.go');btn.disabled=true;btn.textContent='…';
  try{const j=await idt(k==='up'?'signUp':'signInWithPassword',{email:em,password:pw,returnSecureToken:true});ls(AC,JSON.stringify({email:j.email||em,uid:j.localId,at:Date.now(),rt:j.refreshToken,idt:j.idToken,exp:Date.now()+(+j.expiresIn||3600)*1000}));if(window.tReset)window.tReset();enter()}catch(x){bad(x.message)}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a="out"]');if(!b)return;e.stopPropagation();ls(AC,null);if(window.tReset)window.tReset();gStep=codeOk()?'in':'code';showGate()},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a="out"]');if(!b)return;e.stopPropagation();ls(AC,null);if(window.tReset)window.tReset();gStep='land';showGate()},true);
 let done=false;function end(){if(done)return;done=true;sp.classList.add('out');setTimeout(()=>sp.remove(),400)}
 let RP=null;try{const q=new URLSearchParams(location.search);if(q.get('mode')==='resetPassword'&&q.get('oobCode')){RP=q.get('oobCode');history.replaceState(null,'',location.pathname)}}catch(e){}
 if(RP){gStep='rp';showGate();idt('resetPassword',{oobCode:RP}).then(j=>{gEmail=j.email||'';if(gStep==='rp')showGate()}).catch(()=>{if(gStep==='rp'){RP=null;gStep='in';showGate(lang==='ar'?'الرابط انتهى أو انستخدم — اطلب رابط جديد مرة وحدة':'Link expired or used — request a new one once')}})}
-else if(codeOk()&&acct())render();else{gStep=codeOk()?'in':'code';showGate()}setTimeout(end,3000);
+else if(codeOk()&&acct())render();else{gStep='land';showGate()}setTimeout(end,3000);
 }
 </script>
 <script>

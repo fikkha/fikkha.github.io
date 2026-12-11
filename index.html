@@ -498,6 +498,20 @@ html,body{background:var(--bg)}
 @media (min-width:760px){.site .ttabs{display:flex!important;gap:4px}.site .ttabs button{padding:0 14px!important;font-size:14px!important}}
 .wrap.site .tpage .ttabs{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 @media (min-width:760px){.wrap.site .tpage .ttabs{display:flex!important}}
+
+/* الرئيسية: نشاط الشركة + فعاليات + روابط */
+.hcols{display:flex;flex-direction:column;gap:10px}
+.hcol{display:flex;flex-direction:column;gap:8px}
+.drow.act .ak{flex:none;min-width:64px;text-align:center;font-size:11px;font-weight:700;padding:4px 6px;border-radius:8px;background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--ink)}
+.drow.act .dx b{font-weight:600;font-size:14.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.qlinks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ql{display:flex;flex-direction:column;gap:1px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);line-height:1.35;min-height:52px}
+.ql b{font-size:13.5px;letter-spacing:normal!important;font-family:"Readex Pro","SF Arabic","Geeza Pro",Tahoma,sans-serif!important}.ql small{font-size:11px;color:var(--brand);font-weight:600}
+.ql:hover{border-color:color-mix(in srgb,var(--gold) 60%,var(--line))}
+@media (min-width:900px){.hcols{display:grid;grid-template-columns:1.6fr 1fr;align-items:start;gap:16px}}
+.ql *,.drow small,.drow b,.rcard span{letter-spacing:normal!important;font-family:"Readex Pro","SF Arabic","Geeza Pro",Tahoma,sans-serif!important}
+.ql small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (min-width:900px){.nl-narrow{display:none!important}}
 </style>
 </head>
 <body>
@@ -761,8 +775,27 @@ function hubTop(){const A=lang==='ar';const now=new Date();const a=TA()||{};
   k=`<div class="kpis">${[[tasks,A?'مهام مفتوحة':'Open tasks'],[opp,A?'فرص نشطة':'Active leads'],[notes,A?'ملاحظات':'Notes'],[op,A?'قيد الحسم':'Open points']].map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('')}</div>`}
  return `<div class="hgreet"><small>${he(date)}</small><b>${he(hi)}${nm?'، '+he(nm):''}</b></div>${k}`}
 function deptHome(){const A=lang==='ar';
- return `${hubTop()}<div class="hgrid">${meetBar()}${dealBar()}</div>${tStatus()}<p class="hsec">${A?'الأقسام':'Departments'}</p><div class="drows">${DEPTS.map(d=>{const m=d.team.find(x=>x[4]==='m'),s=d.team.find(x=>x[4]!=='m');const w=itemsOf(d.id,'work').length+itemsOf(d.id,'exec').length,nn=listOf(d.id,'notes').length,op=itemsOf(d.id,'opp').filter(x=>(x.ph||0)<7).length;
-  return `<button class="drow" data-a="tOpen" data-v="${d.id}" style="--c:${d.c}"><span class="ti">${TI[d.id]}</span><span class="dx"><b>${A?d.ar:d.en}</b><small>${he(A?m[0]:m[1])}${s?` · ${A?'المساعد':'Assistant'}: ${he((A?s[0]:s[1]).split(' ')[0])}`:''}</small>${TST==='ok'?`<span class="dc">${w?`<i>${w} ${A?'مهام':'tasks'}</i>`:''}${op?`<i>${op} ${A?'فرص':'leads'}</i>`:''}${nn?`<i>${nn} ${A?'ملاحظات':'notes'}</i>`:''}</span>`:''}</span><span class="dgo">${TI.back}</span></button>`}).join('')}</div>`}
+ return `${hubTop()}<div class="hgrid">${meetBar()}${dealBar()}</div>${tStatus()}<div class="hcols"><div class="hcol">${actFeed()}</div><div class="hcol">${evList()}${quickLinks()}</div></div>`}
+/* آخر نشاط بالشركة: كل جديد من الأقسام والقرارات بمكان واحد */
+const KIND={work:['قيد العمل','In progress'],exec:['قيد التنفيذ','In execution'],done:['تم','Done'],opp:['فرصة','Lead'],mprod:['منتج الشهر','Monthly product'],legal:['قانونية','Legal'],event:['فعالية','Event'],note:['ملاحظة','Note'],dec:['قرار','Decision']};
+const TABOF={work:'work',exec:'exec',done:'exec',opp:'opp',mprod:'mprod',legal:'legal',event:'events',note:'notes'};
+function actFeed(){const A=lang==='ar';if(TST!=='ok')return '';const L=[];
+ DEPTS.forEach(d=>{listOf(d.id,'notes').forEach(x=>L.push({t:x.t,by:x.by,at:x.at,k:'note',d}));listOf(d.id,'items').forEach(x=>L.push({t:x.t,by:x.by,at:x.at,k:x.st||'work',d}))});
+ Object.values(((TD&&TD.meeting)||{}).dec||{}).forEach(x=>L.push({t:x.t,by:x.by,at:x.at,k:'dec'}));
+ L.sort((a,b)=>(b.at||0)-(a.at||0));const S=L.slice(0,7);
+ const day=v=>v?new Date(v).toLocaleDateString(A?'ar-KW':'en-GB',{day:'numeric',month:'short'}):'';
+ return `<p class="hsec">${A?'آخر نشاط بالشركة':'Latest activity'}</p>${S.length?`<div class="drows">${S.map(x=>{const k=KIND[x.k]||KIND.work;const go=x.d?`data-a="tGo" data-v="${x.d.id}|${TABOF[x.k]||'work'}"`:'data-a="tMeet"';
+  return `<button class="drow act" ${go}><span class="ak">${he(k[A?0:1])}</span><span class="dx"><b>${he(x.t)}</b><small>${x.d?he(A?x.d.ar:x.d.en)+' · ':''}${he(x.by||'')}${x.at?' · '+day(x.at):''}</small></span></button>`}).join('')}</div>`:`<div class="tempty">${A?'ما في نشاط للحين — أول شغلة أو ملاحظة تنضاف بأي قسم بتطلع هني.':'No activity yet — the first task or note in any department will show here.'}</div>`}`}
+/* فعاليات قادمة: فعاليات الشركة (العلاقات العامة) + أهم فعاليات القطاع */
+function evList(){const A=lang==='ar';const now=Date.now();
+ const own=TST==='ok'?itemsOf('pr','event').filter(x=>x.when&&new Date(x.when).getTime()>now-36e5).sort((a,b)=>new Date(a.when)-new Date(b.when)).slice(0,3):[];
+ const seen=new Set(),ext=[];Object.values(RES).forEach(r=>(r.events||[]).forEach(e=>{if(!seen.has(e[0])){seen.add(e[0]);ext.push(e)}}));
+ const MO=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];const m0=new Date().getMonth();ext.sort((a,b)=>((MO.indexOf(a[2])-m0+12)%12)-((MO.indexOf(b[2])-m0+12)%12));
+ return `<p class="hsec">${A?'فعاليات قادمة':'Upcoming events'}</p><div class="drows">${own.map(x=>`<button class="drow" data-a="tGo" data-v="pr|events"><span class="rmon">${he(new Date(x.when).toLocaleDateString(A?'ar-KW':'en-GB',{day:'numeric',month:'short'}))}</span><span class="dx"><b>${he(x.t)}</b><small>${A?'فعالية الشركة':'Company event'}</small></span></button>`).join('')}${ext.slice(0,4).map(([n,c,m,u])=>`<a class="drow" href="${u}" target="_blank" rel="noopener"><span class="rmon">${he(m)}</span><span class="dx"><b>${he(n)}</b><small>${he(c)}</small></span><span class="dgo">↗</span></a>`).join('')}</div>`}
+/* روابط سريعة: أهم موقع من كل قسم */
+function quickLinks(){const A=lang==='ar';const pick=[['dev',0],['dev',7],['tech',0],['tech',2],['pr',0],['pr',2],['fin',0],['fin',1]];
+ const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
+ return `<p class="hsec">${A?'روابط سريعة':'Quick links'}</p><div class="qlinks">${pick.map(([d,i])=>{const s=(RES[d]||{sites:[]}).sites[i];return s?`<a class="ql" href="${s[2]}" target="_blank" rel="noopener"><b>${he(s[0])}</b><small dir="ltr">${he(host(s[2]))}</small></a>`:''}).join('')}</div>`}
 
 function appsList(done){const A=lang==='ar';const L=APPS.filter(a=>appDone(a.k)===done);
  if(!L.length)return `<div class="tempty">${done?(A?'ما في تطبيقات منتهية للحين. لما يخلص تطبيق من التطوير، ينتقل هني.':'No finished apps yet. When an app is done in Development, it moves here.'):(A?'كل التطبيقات انتهت 🎉':'All apps are finished 🎉')}</div>`;
@@ -820,6 +853,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  if(a==='tOpen'){DV=v;DT=null;render();scrollTo(0,0)}
  else if(a==='tBack'){DV=null;render()}
  else if(a==='tDF'){DF=v;render()}
+ else if(a==='tGo'){const [d,tb]=v.split('|');DV=d;DT=tb;render();scrollTo(0,0)}
  else if(a==='tDeal'){DV='deal';DT=null;DF='all';modal.innerHTML='';render();scrollTo(0,0)}
  else if(a==='tTab'){DT=v;render()}
  else if(a==='tRetry'){TST='loading';render();tLoad(true)}

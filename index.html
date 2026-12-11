@@ -487,6 +487,17 @@ html,body{background:var(--bg)}
 @media (min-width:1000px){.rgrid{grid-template-columns:1fr 1fr 1fr}}
 .rcard,.rcard *,.drow .dx b{letter-spacing:normal!important;font-family:"Readex Pro","SF Arabic","Geeza Pro",Tahoma,sans-serif!important;text-transform:none!important}
 .rcard{padding:10px 12px!important}
+
+/* بدون سحب يمين ويسار: الشريط والتبويبات تنقسم على عرض الشاشة */
+.nl-narrow{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible!important;margin:0 -8px!important;padding:0!important}
+.nl-narrow button{padding:0 2px!important;font-size:12.5px!important;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.nl-narrow button.on::after{inset-inline:6px!important}
+@media (max-width:360px){.nl-narrow button{font-size:11.5px!important}}
+.site .ttabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible!important;margin:0!important;padding:0!important}
+.site .ttabs button{padding:0 2px!important;font-size:13px!important;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:760px){.site .ttabs{display:flex!important;gap:4px}.site .ttabs button{padding:0 14px!important;font-size:14px!important}}
+.wrap.site .tpage .ttabs{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media (min-width:760px){.wrap.site .tpage .ttabs{display:flex!important}}
 </style>
 </head>
 <body>
@@ -520,8 +531,8 @@ let lang='ar';try{lang=localStorage.getItem('fikkha_lang')||'ar'}catch(e){}
 let layout='grid',theme='dark';try{layout=localStorage.getItem('fikkha_layout')||'grid';theme=localStorage.getItem('fikkha_theme')||'dark'}catch(e){}
 const applyTheme=()=>{if(theme==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',theme)};applyTheme();
 const t=k=>T[lang][k];
-function navBar(){const A=lang==='ar';const L=[['home',A?'الرئيسية':'Home','tBack',''],...DEPTS.map(d=>[d.id,A?d.ar:d.en,'tOpen',d.id]),['deal',A?'اتفاقية الشركاء':'Agreement','tDeal','']];const cur=DV||'home';
- return `<header class="nav"><div class="nrow">${MARK}<nav class="nlinks nl-wide">${L.map(([k,n,a,v])=>`<button class="${cur===k?'on':''}" data-a="${a}"${v?` data-v="${v}"`:''}>${he(n)}</button>`).join('')}</nav><span class="nsp"></span><button class="nbtn" data-a="search" aria-label="${A?'بحث':'Search'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button class="nbtn" data-a="settings" aria-label="${A?'الإعدادات':'Settings'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div><nav class="nlinks nl-narrow">${L.map(([k,n,a,v])=>`<button class="${cur===k?'on':''}" data-a="${a}"${v?` data-v="${v}"`:''}>${he(n)}</button>`).join('')}</nav></header>`}
+function navBar(){const A=lang==='ar';const SH={dev:['المبيعات','Sales'],tech:['التقني','Tech'],pr:['العلاقات','PR'],fin:['المحاسبة','Finance']};const L=[['home',A?'الرئيسية':'Home','tBack','',A?'الرئيسية':'Home'],...DEPTS.map(d=>[d.id,A?d.ar:d.en,'tOpen',d.id,SH[d.id][A?0:1]]),['deal',A?'اتفاقية الشركاء':'Agreement','tDeal','',A?'الاتفاقية':'Agreement']];const cur=DV||'home';
+ return `<header class="nav"><div class="nrow">${MARK}<nav class="nlinks nl-wide">${L.map(([k,n,a,v])=>`<button class="${cur===k?'on':''}" data-a="${a}"${v?` data-v="${v}"`:''}>${he(n)}</button>`).join('')}</nav><span class="nsp"></span><button class="nbtn" data-a="search" aria-label="${A?'بحث':'Search'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button class="nbtn" data-a="settings" aria-label="${A?'الإعدادات':'Settings'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div><nav class="nlinks nl-narrow">${L.map(([k,n,a,v,s])=>`<button class="${cur===k?'on':''}" data-a="${a}"${v?` data-v="${v}"`:''} title="${he(n)}">${he(s)}</button>`).join('')}</nav></header>`}
 function home(){document.documentElement.lang=lang;document.documentElement.dir=t('dir');
  return `<div class="wrap site">
  ${navBar()}
@@ -624,14 +635,14 @@ const DEPTS=[
   tabs:['res','apps','opp','work','exec','notes','how']},
  {id:'tech',c:'var(--brand)',ar:'القسم التقني',en:'Technical',
   team:[['راشد فهد الفهد','Rashed Fahad AlFahad','مدير القسم التقني','Head of Technical','m'],['فيّ فهد الفهد','Fay Fahad AlFahad','المساندة التقنية عند التكليف','Technical support when assigned','a']],
-  tabs:['apps','mprod','work','exec','notes','how']},
+  tabs:['res','apps','mprod','work','exec','notes','how']},
  {id:'pr',c:'var(--brand)',ar:'العلاقات العامة والتواصل',en:'Public Relations & Communications',
   team:[['فيّ فهد الفهد','Fay Fahad AlFahad','مديرة العلاقات العامة والتواصل','Head of PR & Communications','m'],['عبدالرحمن فهد الفهد','Abdulrahman Fahad AlFahad','مساعد العلاقات العامة والتواصل','PR & Communications assistant','a']],
-  tabs:['events','work','exec','notes','how']},
+  tabs:['res','events','work','exec','notes','how']},
  {id:'fin',c:'var(--brand)',ar:'المحاسبة',en:'Accounting',
   team:[['فيصل فهد الفهد','Faisal Fahad AlFahad','المحاسبة والشؤون المالية','Accounting & Finance','m'],['عبدالرحمن فهد الفهد','Abdulrahman Fahad AlFahad','المدير العام','General Manager','a']],
   legal:[['فيصل فهد الفهد','Faisal Fahad AlFahad','مسؤول الملف القانوني — يرتّب كل البيانات، وهو المرجع لأي سؤال قانوني','Owns the legal file — receives and organises all the legal data; the go-to for any legal question'],['عبدالرحمن فهد الفهد','Abdulrahman Fahad AlFahad','التواصل مع مكتب المحاماة','Liaison with the law firm'],['راشد فهد الفهد','Rashed Fahad AlFahad','الحقوق التقنية لكل مشروع','Technical rights for each project']],
-  tabs:['cap','legal','work','exec','notes','how']}];
+  tabs:['res','cap','legal','work','exec','notes','how']}];
 /* مصادر التخصص لكل قسم: مواقع عالمية + أخبار + فعاليات (معلومات عامة، ما فيها شي حساس) */
 const RES={dev:{
  sites:[['Y Combinator Library','مكتبة نصائح الشركات الناشئة: المبيعات والتسعير والنمو','https://www.ycombinator.com/library'],
@@ -646,16 +657,52 @@ const RES={dev:{
  news:[['TechCrunch — Startups','أخبار الشركات الناشئة والاستثمار عالمياً','https://techcrunch.com/category/startups/'],
   ['Wamda','أخبار ريادة الأعمال بالعالم العربي','https://www.wamda.com/ar'],
   ['Reuters — Technology','أخبار التقنية والأسواق','https://www.reuters.com/technology/']],
- events:[['LEAP','الرياض','فبراير','https://onegiantleap.com'],['Web Summit Qatar','الدوحة','فبراير','https://qatar.websummit.com'],['GITEX Global','دبي','أكتوبر','https://www.gitex.com']]}};
+ events:[['LEAP','الرياض','فبراير','https://onegiantleap.com'],['Web Summit Qatar','الدوحة','فبراير','https://qatar.websummit.com'],['GITEX Global','دبي','أكتوبر','https://www.gitex.com']]},
+ tech:{sites:[['GitHub','استضافة الأكواد ومتابعة المشاريع والتعاون','https://github.com'],
+  ['MDN Web Docs','المرجع الأساسي لـ HTML وCSS وJavaScript','https://developer.mozilla.org'],
+  ['Apple Human Interface Guidelines','معايير Apple لتصميم التطبيقات','https://developer.apple.com/design/human-interface-guidelines'],
+  ['Material Design','معايير Google لتصميم الواجهات','https://m3.material.io'],
+  ['Firebase Docs','توثيق قواعد البيانات والدخول والاستضافة','https://firebase.google.com/docs'],
+  ['web.dev','سرعة المواقع وجودتها وإمكانية الوصول','https://web.dev'],
+  ['Cloudflare Docs','توثيق الـ Workers والحماية والنطاقات','https://developers.cloudflare.com'],
+  ['OWASP','أمان التطبيقات وأشهر الثغرات','https://owasp.org'],
+  ['Stack Overflow','أسئلة وأجوبة المبرمجين','https://stackoverflow.com']],
+ news:[['Apple Developer News','آخر أخبار ومتطلبات منصات Apple','https://developer.apple.com/news/'],
+  ['Android Developers Blog','آخر أخبار منصة Android','https://android-developers.googleblog.com'],
+  ['The Verge — Tech','أخبار التقنية والأجهزة','https://www.theverge.com/tech'],
+  ['Hacker News','أكثر ما يتناقشه المبرمجين اليوم','https://news.ycombinator.com']],
+ events:[['WWDC','أونلاين (Apple)','يونيو','https://developer.apple.com/wwdc/'],['LEAP','الرياض','فبراير','https://onegiantleap.com'],['GITEX Global','دبي','أكتوبر','https://www.gitex.com']]},
+ pr:{sites:[['Instagram for Business','أدوات وإرشادات حسابات الشركات','https://business.instagram.com'],
+  ['Think with Google','أبحاث المستهلكين واتجاهات التسويق','https://www.thinkwithgoogle.com'],
+  ['Google Trends','وش يدوّر عليه الناس الحين','https://trends.google.com'],
+  ['Behance','أعمال المصممين للإلهام والهوية','https://www.behance.net'],
+  ['Dribbble','إلهام تصميم الواجهات والهويات','https://dribbble.com'],
+  ['Canva Design School','دروس تصميم المحتوى والسوشيال','https://www.canva.com/designschool/'],
+  ['Figma Community','قوالب وملفات تصميم جاهزة','https://www.figma.com/community']],
+ news:[['Social Media Today','أخبار منصات التواصل وتحديثاتها','https://www.socialmediatoday.com'],
+  ['Campaign Middle East','أخبار التسويق والإعلان بالمنطقة','https://campaignme.com']],
+ events:[['Cannes Lions','كان، فرنسا','يونيو','https://www.canneslions.com'],['Web Summit Qatar','الدوحة','فبراير','https://qatar.websummit.com']]},
+ fin:{sites:[['وزارة التجارة والصناعة','التراخيص والسجل التجاري','https://www.moci.gov.kw'],
+  ['الهيئة العامة للقوى العاملة','قانون العمل وإجراءات الموظفين','https://www.manpower.gov.kw'],
+  ['بنك الكويت المركزي','الأنظمة المالية والمصرفية','https://www.cbk.gov.kw'],
+  ['هيئة تشجيع الاستثمار المباشر','الاستثمار الأجنبي والحوافز','https://www.kdipa.gov.kw'],
+  ['الصندوق الوطني للمشروعات الصغيرة','دعم وتمويل المشاريع الكويتية','https://www.nationalfund.gov.kw'],
+  ['IFRS','معايير المحاسبة الدولية','https://www.ifrs.org'],
+  ['ACCA','موارد المحاسبة والتقارير المالية','https://www.accaglobal.com'],
+  ['Investopedia','شرح المصطلحات المالية والمحاسبية','https://www.investopedia.com']],
+ news:[['كونا — الاقتصاد','الأخبار الاقتصادية الكويتية الرسمية','https://www.kuna.net.kw'],
+  ['أرقام','أخبار الأسواق والشركات الخليجية','https://www.argaam.com'],
+  ['Reuters — Business','أخبار الأعمال عالمياً','https://www.reuters.com/business/']],
+ events:[]}};
 function resPage(id){const A=lang==='ar';const r=RES[id];if(!r)return `<div class="tempty">${A?'المصادر لهالقسم جاية قريب.':'Sources for this department are coming soon.'}</div>`;
  const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
  const card=([n,d,u])=>`<a class="rcard" href="${u}" target="_blank" rel="noopener"><b>${he(n)}</b><small>${he(d)}</small><span dir="ltr">${he(host(u))} ↗</span></a>`;
  return `<p class="hsec">${A?'مواقع عالمية مرجعية':'Global references'}</p><div class="rgrid">${r.sites.map(card).join('')}</div>
  <p class="hsec">${A?'أخبار القطاع':'Industry news'}</p><div class="rgrid">${r.news.map(card).join('')}</div>
- <p class="hsec">${A?'فعاليات بالخليج':'Gulf events'}</p><div class="drows">${r.events.map(([n,c,m,u])=>`<a class="drow" href="${u}" target="_blank" rel="noopener"><span class="rmon">${he(m)}</span><span class="dx"><b>${he(n)}</b><small>${he(c)} · ${A?'تأكد من الموعد بموقع الفعالية':'check dates on the event site'}</small></span><span class="dgo">↗</span></a>`).join('')}</div>`}
+ ${r.events.length?`<p class="hsec">${A?'فعاليات':'Events'}</p>`:''}<div class="drows"${r.events.length?'':' hidden'}>${r.events.map(([n,c,m,u])=>`<a class="drow" href="${u}" target="_blank" rel="noopener"><span class="rmon">${he(m)}</span><span class="dx"><b>${he(n)}</b><small>${he(c)} · ${A?'تأكد من الموعد بموقع الفعالية':'check dates on the event site'}</small></span><span class="dgo">↗</span></a>`).join('')}</div>`}
 const TPH={opp:[['جديدة','New'],['بانتظار معلومات','Awaiting info'],['قيد التقييم','Evaluating'],['إعداد عرض','Preparing offer'],['العرض مرسل','Offer sent'],['موافق عليها','Accepted'],['مشروع مفتوح','Project open'],['مسلَّم ومغلق','Delivered & closed']],
  mprod:[['اختيار المشكلة والنطاق','Problem & scope'],['تقييم تقني ومالي وتسويقي','Evaluation'],['تطوير واختبار','Build & test'],['مراجعة الأقسام','Team review'],['نشر مجاني','Free release'],['جمع الملاحظات','Feedback']]};
-const TABN={res:['مصادر التخصص','Industry sources'],opp:['الفرص','Opportunities'],mprod:['منتج الشهر','Monthly product'],apps:['التطبيقات','Apps'],work:['قيد العمل','In progress'],exec:['قيد التنفيذ','In execution'],notes:['ملاحظات','Notes'],how:['آلية العمل','How we work'],events:['الفعاليات والجدولة','Events'],cap:['رأس المال','Capital'],legal:['القانونية','Legal']};
+const TABN={res:['المصادر','Sources'],opp:['الفرص','Opportunities'],mprod:['منتج الشهر','Monthly product'],apps:['التطبيقات','Apps'],work:['قيد العمل','In progress'],exec:['قيد التنفيذ','In execution'],notes:['ملاحظات','Notes'],how:['آلية العمل','How we work'],events:['الفعاليات','Events'],cap:['رأس المال','Capital'],legal:['القانونية','Legal']};
 let DF='all',TD=null,TST='idle',TME=null,TREQ=null,DV=null,DT=null,tLoading=null;
 const TA=()=>{try{return JSON.parse(localStorage.getItem('fikkha_account')||'null')}catch(e){return null}};
 const isAdm=()=>{const a=TA();return !!a&&String(a.email||'').toLowerCase()===TFB.admin};
@@ -801,7 +848,7 @@ setInterval(()=>{if(document.hidden||modal.innerHTML||!TA())return;if(document.a
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&TA())tLoad(true)});
 
 window.tReset=()=>{TD=null;TME=null;TREQ=null;TST='idle';DV=null;setTimeout(()=>tLoad(true),50)};
-const render=()=>{root.innerHTML=home();fit()};
+const render=()=>{root.innerHTML=home();fit();const o=document.querySelector('.nl-narrow .on');if(o&&o.scrollIntoView)o.scrollIntoView({inline:'center',block:'nearest'})};
 if(TA())setTimeout(()=>tLoad(),300);addEventListener('resize',fit);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
  if(a==='lang'){lang=lang==='ar'?'en':'ar';try{localStorage.setItem('fikkha_lang',lang)}catch(x){}render()}
